@@ -1,0 +1,243 @@
+.coursework {
+  padding: 8rem 2rem;
+  background: linear-gradient(180deg, #1a1a2e 0%, #0a0a0a 100%);
+  position: relative;
+  z-index: 1;
+}
+
+.coursework .section-title {
+  text-align: center;
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+  color: #4A6FA5;
+  margin-bottom: 2rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+
+.coursework.visible .section-title {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.coursework-intro {
+  text-align: center;
+  color: #8892b0;
+  font-size: 1.1rem;
+  max-width: 700px;
+  margin: 0 auto 4rem;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+.coursework.visible .coursework-intro {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.1s;
+}
+
+.semesters-container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.academic-year-group {
+  margin-bottom: 5rem;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease;
+}
+
+.coursework.visible .academic-year-group {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.coursework.visible .academic-year-group:nth-child(1) {
+  transition-delay: 0.2s;
+}
+
+.coursework.visible .academic-year-group:nth-child(2) {
+  transition-delay: 0.3s;
+}
+
+.academic-year-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: #ccd6f6;
+  margin-bottom: 3rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 3px solid rgba(74, 111, 165, 0.4);
+  text-align: center;
+}
+
+.year-semesters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.semester-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.semester-fall {
+  /* Fall on the left */
+}
+
+.semester-spring {
+  /* Spring on the right */
+}
+
+.semester-title {
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  color: #8892b0;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid rgba(74, 111, 165, 0.2);
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+.course-card {
+  background: rgba(10, 10, 10, 0.6);
+  border: 2px solid var(--dept-color-border, rgba(74, 111, 165, 0.3));
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.course-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--dept-color, #4A6FA5);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--dept-color, #4A6FA5);
+  background: rgba(10, 10, 10, 0.8);
+  box-shadow: 0 10px 30px var(--dept-color-light, rgba(74, 111, 165, 0.2));
+}
+
+.course-card:hover::before {
+  transform: scaleX(1);
+}
+
+.course-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.course-code {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.9rem;
+  color: var(--dept-color, #4A6FA5);
+  font-weight: bold;
+}
+
+.course-number {
+  font-size: 0.85rem;
+  color: #8892b0;
+  font-weight: 500;
+}
+
+.course-title {
+  font-size: 1.1rem;
+  color: #ccd6f6;
+  margin: 0 0 1.5rem 0;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.course-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+}
+
+.course-grade {
+  display: flex;
+  align-items: center;
+}
+
+.grade-badge {
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background: rgba(136, 146, 176, 0.2);
+  color: #8892b0;
+  border: 1px solid rgba(136, 146, 176, 0.3);
+}
+
+.grade-badge.grade-a {
+  background: rgba(74, 111, 165, 0.3);
+  color: #4A6FA5;
+  border-color: rgba(74, 111, 165, 0.5);
+}
+
+.grade-badge.grade-in-progress {
+  background: rgba(201, 169, 97, 0.2);
+  color: #C9A961;
+  border-color: rgba(201, 169, 97, 0.4);
+  font-style: italic;
+}
+
+.course-credit {
+  font-size: 0.85rem;
+  color: #8892b0;
+}
+
+@media (max-width: 768px) {
+  .coursework {
+    padding: 4rem 1rem;
+  }
+
+  .year-semesters {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .course-card {
+    padding: 1.25rem;
+  }
+
+  .semester-title {
+    font-size: 0.9rem;
+  }
+
+  .academic-year-title {
+    font-size: 1.2rem;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .year-semesters {
+    gap: 2rem;
+  }
+}
+

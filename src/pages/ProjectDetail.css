@@ -1,0 +1,343 @@
+.project-detail {
+  min-height: 100vh;
+  background: #0a0a0a;
+  color: #ffffff;
+  position: relative;
+}
+
+.project-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: rgba(10, 10, 10, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.back-button {
+  color: #ccd6f6;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-block;
+}
+
+.back-button:hover {
+  color: #667eea;
+  transform: translateX(-5px);
+}
+
+.project-hero {
+  padding: 8rem 2rem 4rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.project-meta {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.project-category,
+.project-year,
+.project-status {
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.project-category {
+  background: rgba(102, 126, 234, 0.2);
+  color: #a8a8ff;
+  border: 1px solid rgba(102, 126, 234, 0.3);
+}
+
+.project-year {
+  background: rgba(255, 255, 255, 0.1);
+  color: #8892b0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.project-status {
+  background: rgba(76, 175, 254, 0.2);
+  color: #4facfe;
+  border: 1px solid rgba(76, 175, 254, 0.3);
+}
+
+.project-title-detail {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-family: 'Press Start 2P', monospace;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+
+.project-role {
+  font-size: 1.3rem;
+  color: #8892b0;
+  margin: 0;
+}
+
+.project-gallery {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem 4rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.gallery-item {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.project-content-wrapper {
+  background: linear-gradient(180deg, #0a0a0a 0%, #1a1a2e 100%);
+  padding: 4rem 2rem;
+}
+
+.project-details {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.project-description-section,
+.project-tech-section,
+.project-links-section,
+.project-section {
+  margin-bottom: 4rem;
+}
+
+.project-description-section h2,
+.project-tech-section h2,
+.project-links-section h2,
+.project-section h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  color: #ccd6f6;
+}
+
+/* Custom section types */
+.project-section-code pre {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 1.5rem;
+  overflow-x: auto;
+  font-family: 'Courier New', monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #ccd6f6;
+}
+
+.project-section-code code {
+  font-family: 'Courier New', monospace;
+}
+
+.project-section-image img,
+.section-image img {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.project-section-video video,
+.section-video video {
+  width: 100%;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.section-content {
+  font-size: 1.1rem;
+  line-height: 2;
+  color: #8892b0;
+}
+
+.project-error {
+  max-width: 900px;
+  margin: 8rem auto;
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.project-error h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: #ccd6f6;
+}
+
+.project-error p {
+  font-size: 1.2rem;
+  color: #8892b0;
+  margin-bottom: 2rem;
+}
+
+.project-full-description {
+  font-size: 1.1rem;
+  line-height: 2;
+  color: #8892b0;
+  margin: 0;
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.tech-badge {
+  padding: 0.6rem 1.5rem;
+  background: rgba(102, 126, 234, 0.15);
+  border: 1px solid rgba(102, 126, 234, 0.3);
+  border-radius: 25px;
+  font-size: 1rem;
+  color: #a8a8ff;
+  transition: all 0.3s ease;
+}
+
+.tech-badge:hover {
+  background: rgba(102, 126, 234, 0.25);
+  border-color: rgba(102, 126, 234, 0.5);
+  transform: translateY(-2px);
+}
+
+.project-links {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.link-button {
+  padding: 1rem 2.5rem;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: none;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.link-button.primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.link-button.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+}
+
+.link-button.secondary {
+  background: transparent;
+  color: #ccd6f6;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.link-button.secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.project-navigation {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: #0a0a0a;
+}
+
+.back-home-button {
+  display: inline-block;
+  padding: 1rem 2rem;
+  background: rgba(102, 126, 234, 0.1);
+  border: 1px solid rgba(102, 126, 234, 0.3);
+  border-radius: 12px;
+  color: #ccd6f6;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.back-home-button:hover {
+  background: rgba(102, 126, 234, 0.2);
+  border-color: rgba(102, 126, 234, 0.5);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .project-hero {
+    padding: 6rem 1rem 2rem;
+  }
+
+  .project-title-detail {
+    font-size: 2rem;
+  }
+
+  .project-role {
+    font-size: 1rem;
+  }
+
+  .project-gallery {
+    grid-template-columns: 1fr;
+    padding: 0 1rem 2rem;
+  }
+
+  .project-content-wrapper {
+    padding: 2rem 1rem;
+  }
+
+  .project-description-section,
+  .project-tech-section,
+  .project-links-section {
+    margin-bottom: 3rem;
+  }
+
+  .project-description-section h2,
+  .project-tech-section h2,
+  .project-links-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .project-full-description {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .project-links {
+    flex-direction: column;
+  }
+
+  .link-button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
