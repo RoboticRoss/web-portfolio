@@ -130,7 +130,7 @@ const Coursework = () => {
 
   // Department colors
   const departmentColors: { [key: string]: string } = {
-    'CSCI': '#4A6FA5', // Computer Science - Blue
+    'CSCI': '#5B8FC5', // Computer Science - Blue
     'ENGN': '#C9A961', // Engineering - Gold
     'MATH': '#764ba2', // Mathematics - Purple
     'PHYS': '#4facfe', // Physics - Light Blue

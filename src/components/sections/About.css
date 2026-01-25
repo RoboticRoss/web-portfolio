@@ -25,7 +25,7 @@
   height: 0;
   border-left: calc(var(--size, 30px) / 2) solid transparent;
   border-right: calc(var(--size, 30px) / 2) solid transparent;
-  border-bottom: var(--size, 30px) solid rgba(74, 111, 165, 0.4);
+  border-bottom: var(--size, 30px) solid rgba(var(--primary-blue-rgb), 0.4);
   animation: floatAndFade var(--duration, 5s) ease-in-out infinite;
   animation-delay: var(--delay, 0s);
   transform-origin: center;
@@ -57,7 +57,7 @@
   font-size: clamp(2.5rem, 5vw, 3.5rem);
   text-align: center;
   margin-bottom: 4rem;
-  color: #4A6FA5;
+  color: var(--primary-blue);
   opacity: 0;
   transform: translateY(30px);
   transition: all 0.6s ease;
@@ -123,8 +123,8 @@
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.5rem;
-  background: rgba(74, 111, 165, 0.1);
-  border: 1px solid rgba(74, 111, 165, 0.3);
+  background: rgba(var(--primary-blue-rgb), 0.1);
+  border: 1px solid rgba(var(--primary-blue-rgb), 0.3);
   border-radius: 12px;
   backdrop-filter: blur(10px);
   transition: all 0.3s ease;
@@ -159,8 +159,8 @@
 
 .highlight:hover {
   transform: translateY(-5px);
-  background: rgba(74, 111, 165, 0.2);
-  box-shadow: 0 10px 30px rgba(74, 111, 165, 0.2);
+  background: rgba(var(--primary-blue-rgb), 0.2);
+  box-shadow: 0 10px 30px rgba(var(--primary-blue-rgb), 0.2);
 }
 
 .highlight-icon {
@@ -176,8 +176,8 @@
 }
 
 .experience-card {
-  background: rgba(74, 111, 165, 0.1);
-  border: 1px solid rgba(74, 111, 165, 0.3);
+  background: rgba(var(--primary-blue-rgb), 0.1);
+  border: 1px solid rgba(var(--primary-blue-rgb), 0.3);
   border-radius: 16px;
   padding: 2rem;
   display: flex;
@@ -202,9 +202,9 @@
 
 .experience-card:hover {
   transform: translateY(-5px);
-  background: rgba(74, 111, 165, 0.2);
-  border-color: rgba(74, 111, 165, 0.5);
-  box-shadow: 0 10px 30px rgba(74, 111, 165, 0.2);
+  background: rgba(var(--primary-blue-rgb), 0.2);
+  border-color: rgba(var(--primary-blue-rgb), 0.5);
+  box-shadow: 0 10px 30px rgba(var(--primary-blue-rgb), 0.2);
 }
 
 .experience-logo {
@@ -214,10 +214,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(74, 111, 165, 0.1);
+  background: rgba(var(--primary-blue-rgb), 0.1);
   border-radius: 12px;
   padding: 0.5rem;
-  border: 1px solid rgba(74, 111, 165, 0.2);
+  border: 1px solid rgba(var(--primary-blue-rgb), 0.2);
 }
 
 .experience-logo img {
@@ -255,7 +255,7 @@
 }
 
 .experience-link {
-  color: #4A6FA5;
+  color: var(--primary-blue);
   text-decoration: none;
   font-weight: 500;
   font-size: 0.9rem;
@@ -263,13 +263,13 @@
 }
 
 .experience-link:hover {
-  color: #6B8CB8;
+  color: var(--primary-blue-light);
 }
 
 .experience-link-button {
   display: inline-block;
   padding: 0.75rem 1.5rem;
-  background: linear-gradient(135deg, #4A6FA5 0%, #6B8CB8 100%);
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
   color: white !important;
   border: 2px solid rgba(255, 255, 255, 0.1);
   border-radius: 12px;
@@ -278,8 +278,8 @@
   margin-top: 1rem;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   box-shadow: 
-    0 4px 15px rgba(74, 111, 165, 0.4),
-    0 0 20px rgba(74, 111, 165, 0.2);
+    0 4px 15px rgba(var(--primary-blue-rgb), 0.4),
+    0 0 20px rgba(var(--primary-blue-rgb), 0.2);
   position: relative;
   overflow: hidden;
 }
@@ -303,9 +303,9 @@
   transform: translateY(-3px) scale(1.02);
   color: white !important;
   box-shadow: 
-    0 8px 30px rgba(74, 111, 165, 0.6),
-    0 0 40px rgba(74, 111, 165, 0.4);
-  background: linear-gradient(135deg, #6B8CB8 0%, #4A6FA5 100%);
+    0 8px 30px rgba(var(--primary-blue-rgb), 0.6),
+    0 0 40px rgba(var(--primary-blue-rgb), 0.4);
+  background: linear-gradient(135deg, var(--primary-blue-light) 0%, var(--primary-blue) 100%);
 }
 
 @media (max-width: 768px) {

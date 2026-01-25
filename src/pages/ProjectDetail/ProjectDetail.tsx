@@ -1,7 +1,9 @@
 import React from 'react'
 import { useParams, Link } from 'react-router-dom'
+import Navbar from '../../components/layout/Navbar'
+import Footer from '../../components/layout/Footer'
 import './ProjectDetail.css'
-import { getProjectById } from '../data/projects'
+import { getProjectById } from '../../data/projects'
 
 const ProjectDetail = () => {
   const { id } = useParams<{ id: string }>()
@@ -9,30 +11,36 @@ const ProjectDetail = () => {
 
   if (!project) {
     return (
+      <div className="app">
+        <Navbar />
+        <div className="project-detail">
+          <div className="project-header">
+            <Link to="/" className="back-button">
+              ← Back to Portfolio
+            </Link>
+          </div>
+          <div className="project-error">
+            <h1>Project Not Found</h1>
+            <p>The project you're looking for doesn't exist.</p>
+            <Link to="/" className="back-home-button">
+              ← Back to Portfolio
+            </Link>
+          </div>
+        </div>
+        <Footer />
+      </div>
+    )
+  }
+
+  return (
+    <div className="app">
+      <Navbar />
       <div className="project-detail">
         <div className="project-header">
           <Link to="/" className="back-button">
             ← Back to Portfolio
           </Link>
         </div>
-        <div className="project-error">
-          <h1>Project Not Found</h1>
-          <p>The project you're looking for doesn't exist.</p>
-          <Link to="/" className="back-home-button">
-            ← Back to Portfolio
-          </Link>
-        </div>
-      </div>
-    )
-  }
-
-  return (
-    <div className="project-detail">
-      <div className="project-header">
-        <Link to="/" className="back-button">
-          ← Back to Portfolio
-        </Link>
-      </div>
 
       <div className="project-hero">
         <div className="project-meta">
@@ -173,6 +181,8 @@ const ProjectDetail = () => {
           ← Back to Portfolio
         </Link>
       </div>
+      </div>
+      <Footer />
     </div>
   )
 }

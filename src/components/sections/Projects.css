@@ -23,7 +23,7 @@
   width: var(--size);
   height: var(--size);
   background: transparent;
-  border: 2px solid rgba(74, 111, 165, 0.4);
+  border: 2px solid rgba(var(--primary-blue-rgb), 0.4);
   border-radius: 50%;
   animation: floatAndFade var(--duration) ease-in-out infinite;
   animation-delay: var(--delay);
@@ -64,7 +64,7 @@
 .projects-subtitle {
   font-family: 'Press Start 2P', monospace;
   font-size: clamp(1.5rem, 3vw, 2rem);
-  color: #4A6FA5;
+  color: var(--primary-blue);
   font-weight: 400;
   letter-spacing: 0.02em;
   margin: 0;
@@ -85,7 +85,7 @@
 .category-title {
   font-family: 'Press Start 2P', monospace;
   font-size: clamp(1.5rem, 3vw, 2rem);
-  color: #4A6FA5;
+  color: var(--primary-blue);
   text-align: center;
   margin-bottom: 3rem;
   opacity: 0;
@@ -111,7 +111,7 @@
 
 .category-divider {
   height: 2px;
-  background: linear-gradient(90deg, transparent, #4A6FA5, transparent);
+  background: linear-gradient(90deg, transparent, var(--primary-blue), transparent);
   margin: 4rem auto;
   max-width: 400px;
   opacity: 0.6;
@@ -335,12 +335,12 @@
 }
 
 .project-card:hover .tech-tag {
-  background: rgba(74, 111, 165, 0.25);
-  border-color: rgba(74, 111, 165, 0.5);
+  background: rgba(var(--primary-blue-rgb), 0.25);
+  border-color: rgba(var(--primary-blue-rgb), 0.5);
 }
 
 .project-link {
-  color: #4A6FA5;
+  color: var(--primary-blue);
   text-decoration: none;
   font-weight: 700;
   font-size: 1.1rem;
@@ -350,7 +350,7 @@
 }
 
 .project-link:hover {
-  color: #6B8CB8;
+  color: var(--primary-blue-light);
   transform: translateX(5px);
 }
 

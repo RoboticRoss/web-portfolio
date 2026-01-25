@@ -1,0 +1,36 @@
+.peggle-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 100%);
+  color: #ffffff;
+  padding-top: 80px;
+}
+
+.peggle-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.peggle-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.peggle-header h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: var(--primary-blue);
+  text-shadow: 0 0 20px rgba(var(--primary-blue-rgb), 0.5);
+}
+
+.flavor-text {
+  font-size: 1.2rem;
+  color: #a8a8ff;
+  opacity: 0.8;
+}
+
+
+
+
+
+

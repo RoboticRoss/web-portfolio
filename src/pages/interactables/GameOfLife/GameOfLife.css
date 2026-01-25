@@ -1,0 +1,619 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.game-of-life-page {
+  min-height: 100vh;
+  background: #000000;
+  color: #ffffff;
+  padding-top: 80px;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.game-of-life-page > *:not(.animated-background) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Reset font for Navbar and Footer */
+.game-of-life-page nav,
+.game-of-life-page footer {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+}
+
+/* Ensure Navbar stays on top */
+.game-of-life-page nav {
+  z-index: 1001 !important;
+  position: fixed !important;
+  top: 0 !important;
+}
+
+/* Apply pixel font only to game content */
+.game-of-life-container {
+  font-family: 'Press Start 2P', monospace;
+}
+
+.game-of-life-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.game-of-life-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.game-of-life-header h1 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 2rem;
+  margin-bottom: 0.75rem;
+  color: #ffffff;
+  text-shadow: 2px 2px 0px #000000, -2px -2px 0px #000000;
+  line-height: 1.5;
+}
+
+.flavor-text {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 0.6rem !important;
+  color: #ffffff !important;
+  opacity: 1 !important;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto 1rem;
+  text-align: center;
+  text-shadow: 1px 1px 0px #000000;
+}
+
+.game-of-life-header .flavor-text {
+  font-family: 'Press Start 2P', monospace !important;
+  font-size: 0.6rem !important;
+  color: #ffffff !important;
+}
+
+.game-info-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: #000000;
+  border-radius: 0;
+  border: 2px solid #ffffff;
+  margin-bottom: 2rem;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.game-stats {
+  display: flex;
+  gap: 2rem;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+  color: #ffffff;
+}
+
+.game-stats span {
+  opacity: 0.9;
+}
+
+.instructions {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  color: #ffffff;
+  opacity: 0.9;
+}
+
+.instructions p {
+  margin: 0;
+}
+
+.top-controls-row {
+  display: flex;
+  gap: 2rem;
+  padding: 1.5rem;
+  background: #000000;
+  border-radius: 0;
+  border: 2px solid #ffffff;
+  margin-bottom: 2rem;
+  align-items: flex-start;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.main-controls-container {
+  display: flex;
+  flex-shrink: 0;
+  min-width: 200px;
+  max-width: 200px;
+}
+
+.main-controls {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.main-controls-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.slider-controls-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  flex: 1;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.main-button {
+  font-family: 'Press Start 2P', monospace;
+  padding: 1rem 2.5rem;
+  font-size: 1.2rem;
+  background: #ffffff;
+  border: 3px solid #000000;
+  border-radius: 0;
+  color: #000000;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  min-width: 180px;
+  text-align: center;
+  text-shadow: none;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.main-button:hover {
+  background: #ffffff;
+  border-color: #000000;
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.main-button.play {
+  background: #ffffff;
+  border-color: #000000;
+}
+
+.main-button.play:hover {
+  background: #ffffff;
+  border-color: #000000;
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.main-button.pause {
+  background: #ffffff;
+  border-color: #000000;
+}
+
+.main-button.pause:hover {
+  background: #ffffff;
+  border-color: #000000;
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.main-button.reset {
+  background: #ffffff;
+  border-color: #000000;
+}
+
+.main-button.reset:hover {
+  background: #ffffff;
+  border-color: #000000;
+  box-shadow: 6px 6px 0px #000000;
+}
+
+.main-button.reset.small {
+  padding: 0.6rem 1.5rem;
+  font-size: 0.8rem;
+  border-width: 2px;
+}
+
+.control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 150px;
+}
+
+.control-group label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.75rem;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.control-group input[type="range"] {
+  width: 100%;
+  cursor: pointer;
+}
+
+.speed-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.3rem;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.speed-buttons {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.speed-button {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  background: #000000;
+  border: 2px solid #ffffff;
+  border-radius: 0;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex: 1;
+  min-width: 60px;
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.speed-button:hover {
+  background: #ffffff;
+  border-color: #000000;
+  color: #000000;
+  box-shadow: 3px 3px 0px #000000;
+}
+
+.speed-button.active {
+  background: #ffffff;
+  border-color: #000000;
+  color: #000000;
+  box-shadow: 3px 3px 0px #000000;
+}
+
+.checkbox-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1rem;
+  display: flex;
+  flex-direction: row !important;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  margin: 0;
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  min-height: 20px;
+  max-width: 20px;
+  max-height: 20px;
+  flex-shrink: 0;
+}
+
+.checkbox-label span {
+  user-select: none;
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.switch-label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.3rem;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+}
+
+.draw-mode-switch {
+  display: flex;
+  gap: 0.5rem;
+  background: #000000;
+  border: 2px solid #ffffff;
+  border-radius: 0;
+  padding: 0.25rem;
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.switch-button {
+  font-family: 'Press Start 2P', monospace;
+  flex: 1;
+  padding: 0.75rem 1.5rem;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  color: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.switch-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.switch-button.active {
+  background: #ffffff;
+  color: #000000;
+  font-weight: 600;
+}
+
+.control-group select {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.5rem;
+  margin-left: 0.5rem;
+  padding: 0.25rem 0.5rem;
+  background: #000000;
+  border: 2px solid #ffffff;
+  border-radius: 0;
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.control-button {
+  padding: 0.75rem 1.5rem;
+  background: #000000;
+  border: 2px solid #ffffff;
+  border-radius: 0;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.control-button:hover {
+  background: #ffffff;
+  border-color: #000000;
+  color: #000000;
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.control-button.play {
+  background: #000000;
+  border-color: #ffffff;
+}
+
+.control-button.pause {
+  background: #000000;
+  border-color: #ffffff;
+}
+
+.game-layout {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+}
+
+.settings-panel-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 300px;
+  max-width: 350px;
+  flex-shrink: 0;
+}
+
+.canvas-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  background: #000;
+  border-radius: 0;
+  overflow: auto;
+  border: 2px solid #ffffff;
+  position: relative;
+  padding: 1rem;
+  min-height: 400px;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.game-of-life-canvas {
+  cursor: crosshair;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.settings-panel {
+  display: contents;
+}
+
+.settings-section {
+  padding: 1.5rem;
+  background: #000000;
+  border-radius: 0;
+  border: 2px solid #ffffff;
+  width: 100%;
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.settings-section h3 {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1.1rem;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+  text-shadow: 1px 1px 0px #000000;
+}
+
+.settings-section p {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.7rem;
+  color: #ffffff;
+  margin-bottom: 1rem;
+  opacity: 0.9;
+  line-height: 1.8;
+}
+
+.rule-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.rule-button {
+  font-family: 'Press Start 2P', monospace;
+  padding: 0.5rem 1rem;
+  background: #000000;
+  border: 2px solid #ffffff;
+  border-radius: 0;
+  color: #ffffff;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 50px;
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.rule-button:hover {
+  background: #ffffff;
+  border-color: #000000;
+  color: #000000;
+  box-shadow: 3px 3px 0px #000000;
+}
+
+.rule-button.active {
+  background: #ffffff;
+  border-color: #000000;
+  color: #000000;
+  font-weight: 600;
+  box-shadow: 3px 3px 0px #000000;
+}
+
+.color-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.color-control {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.color-control label {
+  font-family: 'Press Start 2P', monospace;
+  font-size: 1rem;
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.color-picker-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.color-picker {
+  width: 100%;
+  height: 50px;
+  border: 2px solid #ffffff;
+  border-radius: 0;
+  cursor: pointer;
+  background: transparent;
+  padding: 0;
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.color-picker::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.color-picker::-webkit-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+
+.color-picker::-moz-color-swatch {
+  border: none;
+  border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+  .game-of-life-header h1 {
+    font-size: 1.2rem;
+  }
+
+  .flavor-text {
+    font-size: 0.5rem;
+    padding: 0 1rem;
+  }
+
+  .game-stats {
+    font-size: 0.6rem;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .instructions p {
+    font-size: 0.5rem;
+  }
+
+  .game-layout {
+    flex-direction: column;
+  }
+
+  .settings-panel-wrapper {
+    min-width: unset;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .top-controls-row {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .main-controls-container {
+    width: 100%;
+  }
+
+  .main-controls-column {
+    width: 100%;
+  }
+
+  .main-button {
+    width: 100%;
+    font-size: 0.9rem;
+    padding: 0.8rem 1.5rem;
+  }
+
+  .main-button.reset.small {
+    font-size: 0.7rem;
+    padding: 0.5rem 1rem;
+  }
+
+  .slider-controls-container {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .control-group {
+    width: 100%;
+  }
+
+  .game-layout {
+    flex-direction: column;
+  }
+
+  .settings-panel-wrapper {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .canvas-container {
+    padding: 0.5rem;
+    min-height: 300px;
+  }
+}
+

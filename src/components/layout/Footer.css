@@ -34,7 +34,98 @@
 }
 
 .footer-links a:hover {
-  color: #4A6FA5;
+  color: var(--primary-blue);
+}
+
+/* Terminal theme styles - only apply when .terminal-theme class is present */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap');
+
+/* Pixel theme styles - only apply when .pixel-theme class is present */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+.footer.terminal-theme {
+  background: #000000;
+  border-top: 2px solid #00ff00;
+  box-shadow: 0 -4px 20px rgba(0, 255, 0, 0.3);
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+}
+
+.footer.terminal-theme .footer-content p {
+  color: #00ff00;
+  text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+.footer.terminal-theme .footer-links a {
+  color: #00ff00;
+  text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+  position: relative;
+}
+
+.footer.terminal-theme .footer-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #00ff00;
+  box-shadow: 0 0 5px #00ff00;
+  transition: width 0.3s ease;
+}
+
+.footer.terminal-theme .footer-links a:hover {
+  color: #00ff88;
+  text-shadow: 0 0 10px #00ff00;
+}
+
+.footer.terminal-theme .footer-links a:hover::after {
+  width: 100%;
+}
+
+/* Pixel theme styles - black and white pixel art style */
+.footer.pixel-theme {
+  background: #000000;
+  border-top: 2px solid #ffffff;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.5);
+  font-family: 'Press Start 2P', monospace;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.footer.pixel-theme .footer-content p {
+  color: #ffffff;
+  text-shadow: 1px 1px 0px #000000;
+  font-size: 0.6rem;
+}
+
+.footer.pixel-theme .footer-links a {
+  color: #ffffff;
+  text-shadow: 1px 1px 0px #000000;
+  font-size: 0.6rem;
+  position: relative;
+  border-radius: 0;
+}
+
+.footer.pixel-theme .footer-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #ffffff;
+  box-shadow: 1px 1px 0px #000000;
+  transition: width 0.3s ease;
+}
+
+.footer.pixel-theme .footer-links a:hover {
+  color: #ffffff;
+  text-shadow: 2px 2px 0px #000000;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.footer.pixel-theme .footer-links a:hover::after {
+  width: 100%;
 }
 
 @media (max-width: 768px) {
@@ -52,4 +143,3 @@
     justify-content: center;
   }
 }
-

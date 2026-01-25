@@ -39,7 +39,7 @@ const FloatingSpheres = () => {
 
     const particles: Particle[] = []
     const stars: Particle[] = []
-    const colors = ['#4A6FA5', '#6B8CB8', '#C9A961', '#8B9FA8', '#9FB3C7']
+    const colors = ['#5B8FC5', '#6B9FC5', '#C9A961', '#8B9FA8', '#9FB3C7']
     
     const hexToRgb = (hex: string): string => {
       const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex)

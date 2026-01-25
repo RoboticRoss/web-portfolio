@@ -1,5 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
 
+:root {
+  --primary-blue: #5B8FC5;
+  --primary-blue-rgb: 91, 143, 197;
+  --primary-blue-light: #6B8FC5;
+  --primary-blue-dark: #4A6FA5;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -40,22 +47,22 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(135deg, #4A6FA5 0%, #6B8CB8 100%);
+  background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(135deg, #6B8CB8 0%, #4A6FA5 100%);
+  background: linear-gradient(135deg, var(--primary-blue-light) 0%, var(--primary-blue) 100%);
 }
 
 /* Selection styling */
 ::selection {
-  background: rgba(74, 111, 165, 0.3);
+  background: rgba(var(--primary-blue-rgb), 0.3);
 }
 
 /* Focus styles */
 button:focus,
 a:focus {
-  outline: 2px solid rgba(74, 111, 165, 0.5);
+  outline: 2px solid rgba(var(--primary-blue-rgb), 0.5);
   outline-offset: 2px;
 }

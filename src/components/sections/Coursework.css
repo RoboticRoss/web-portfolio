@@ -11,7 +11,7 @@
   font-size: clamp(2rem, 4vw, 3rem);
   line-height: 1.6;
   letter-spacing: 0.02em;
-  color: #4A6FA5;
+  color: var(--primary-blue);
   margin-bottom: 2rem;
   opacity: 0;
   transform: translateY(30px);
@@ -71,7 +71,7 @@
   color: #ccd6f6;
   margin-bottom: 3rem;
   padding-bottom: 1.5rem;
-  border-bottom: 3px solid rgba(74, 111, 165, 0.4);
+  border-bottom: 3px solid rgba(var(--primary-blue-rgb), 0.4);
   text-align: center;
 }
 
@@ -101,7 +101,7 @@
   color: #8892b0;
   margin-bottom: 1.5rem;
   padding-bottom: 0.75rem;
-  border-bottom: 2px solid rgba(74, 111, 165, 0.2);
+  border-bottom: 2px solid rgba(var(--primary-blue-rgb), 0.2);
 }
 
 .courses-grid {
@@ -112,7 +112,7 @@
 
 .course-card {
   background: rgba(10, 10, 10, 0.6);
-  border: 2px solid var(--dept-color-border, rgba(74, 111, 165, 0.3));
+  border: 2px solid var(--dept-color-border, rgba(var(--primary-blue-rgb), 0.3));
   border-radius: 12px;
   padding: 1.5rem;
   transition: all 0.3s ease;
@@ -127,7 +127,7 @@
   left: 0;
   right: 0;
   height: 4px;
-  background: var(--dept-color, #4A6FA5);
+  background: var(--dept-color, var(--primary-blue));
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s ease;
@@ -135,9 +135,9 @@
 
 .course-card:hover {
   transform: translateY(-5px);
-  border-color: var(--dept-color, #4A6FA5);
+  border-color: var(--dept-color, var(--primary-blue));
   background: rgba(10, 10, 10, 0.8);
-  box-shadow: 0 10px 30px var(--dept-color-light, rgba(74, 111, 165, 0.2));
+  box-shadow: 0 10px 30px var(--dept-color-light, rgba(var(--primary-blue-rgb), 0.2));
 }
 
 .course-card:hover::before {
@@ -154,7 +154,7 @@
 .course-code {
   font-family: 'Press Start 2P', monospace;
   font-size: 0.9rem;
-  color: var(--dept-color, #4A6FA5);
+  color: var(--dept-color, var(--primary-blue));
   font-weight: bold;
 }
 
@@ -195,9 +195,9 @@
 }
 
 .grade-badge.grade-a {
-  background: rgba(74, 111, 165, 0.3);
-  color: #4A6FA5;
-  border-color: rgba(74, 111, 165, 0.5);
+  background: rgba(var(--primary-blue-rgb), 0.3);
+  color: var(--primary-blue);
+  border-color: rgba(var(--primary-blue-rgb), 0.5);
 }
 
 .grade-badge.grade-in-progress {
