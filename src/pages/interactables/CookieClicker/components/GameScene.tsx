@@ -13,7 +13,6 @@ interface GameSceneProps {
   isCompiling: boolean
   compileTimeRemaining: number
   isProgramming: boolean
-  isAutomated: boolean
   onProgrammingProgress: (newCodedChars: number) => void
   onCompileTimeReduction: () => void
   onStartProgramming: () => void
@@ -40,7 +39,6 @@ export const useGameScene = ({
   isCompiling,
   compileTimeRemaining,
   isProgramming,
-  isAutomated,
   onProgrammingProgress,
   onCompileTimeReduction,
   onStartProgramming
@@ -129,10 +127,6 @@ export const useGameScene = ({
   useEffect(() => {
     isProgrammingRef.current = isProgramming
   }, [isProgramming])
-
-  useEffect(() => {
-    isAutomatedRef.current = isAutomated
-  }, [isAutomated])
 
   useEffect(() => {
     if (!gameRef.current) return
@@ -430,7 +424,6 @@ export const useGameScene = ({
                 }
               } else if (isCompilingRef.current) {
                 // During compiling - keep coding bar full, fill compile bar smoothly
-                const maxChars = currentProgramCharacterCostRef.current
                 fillBarFill.width = fillBarWidth - 2 // Keep coding bar full
                 
                 // Update compile progress bar (smooth animation every frame - interpolate for extra smoothness)

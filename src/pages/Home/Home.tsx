@@ -99,13 +99,15 @@ const Home = () => {
 
   return (
     <div className="app">
-      <FloatingSpheres />
-      <ScrollArtifacts />
       <Navbar />
-      <Hero />
-      <About />
-      <Projects />
-      <Contact />
+      <main>
+        <FloatingSpheres />
+        <ScrollArtifacts />
+        <Hero />
+        <About />
+        <Projects />
+        <Contact />
+      </main>
       <Footer />
     </div>
   )

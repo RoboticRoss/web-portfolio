@@ -1,5 +1,4 @@
 import * as THREE from 'three'
-import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 
 export interface CameraRigidbody {
   velocity: THREE.Vector3
@@ -37,10 +36,9 @@ export function createCameraPhysics(): CameraPhysicsState {
 export function updateCameraPhysics(
   physicsState: CameraPhysicsState,
   camera: THREE.PerspectiveCamera,
-  controls: OrbitControls,
   deltaTime: number
 ): void {
-  const { rigidbody, targetPosition } = physicsState
+  const { rigidbody } = physicsState
 
   // Calculate velocity from position change (momentum from controls)
   const currentPosition = camera.position.clone()

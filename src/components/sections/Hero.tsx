@@ -209,7 +209,7 @@ const Hero = () => {
       </div>
       
       <div className="hero-content" ref={textRef}>
-        <div className="hero-name">
+        <h1 className="hero-name" aria-label="Ross Goldbaum">
         <span className="name-char">R</span>
         <span className="name-char">o</span>
         <span className="name-char">s</span>
@@ -223,7 +223,7 @@ const Hero = () => {
         <span className="name-char">a</span>
         <span className="name-char">u</span>
         <span className="name-char">m</span>
-        </div>
+        </h1>
         <div className="hero-roles">
           <span className="role-prefix">I'm </span>
           <span className="role-typing" ref={typingRef}></span>

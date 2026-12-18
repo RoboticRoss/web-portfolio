@@ -11,7 +11,6 @@ interface GameCanvasProps {
   deadColor: ColorRGB
   gridColor: ColorRGB
   showGrid: boolean
-  drawMode: 'alive' | 'dead'
   onCellClick: (x: number, y: number) => void
   onCellDrag: (x: number, y: number) => void
 }
@@ -25,7 +24,6 @@ export const GameCanvas: React.FC<GameCanvasProps> = ({
   deadColor,
   gridColor,
   showGrid,
-  drawMode,
   onCellClick,
   onCellDrag
 }) => {

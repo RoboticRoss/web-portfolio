@@ -87,7 +87,7 @@ export interface Project {
   }[]
   // Additional metadata
   metadata?: {
-    [key: string]: any
+    [key: string]: unknown
   }
 }
 

@@ -151,8 +151,7 @@ const IdleGame = () => {
     currentProgramBitRange,
     isCompiling,
     compileTimeRemaining,
-    isProgramming,
-    isAutomated: isCurrentProgramAutomated,
+    isProgramming: isProgramming || isCurrentProgramAutomated,
     onProgrammingProgress: handleProgrammingProgress,
     onCompileTimeReduction: handleCompileTimeReduction,
     onStartProgramming: () => setIsProgramming(true)
@@ -417,6 +416,8 @@ const IdleGame = () => {
               selectedProgram={selectedProgram}
               purchasedPrograms={purchasedPrograms}
               onHardwareUpgrade={handleHardwareUpgrade}
+              automatedPrograms={automatedPrograms}
+              onAutomateProgram={handleAutomateProgram}
               onSelectProgram={handleSelectProgram}
             />
           </div>

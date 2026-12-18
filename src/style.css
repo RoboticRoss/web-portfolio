@@ -66,3 +66,21 @@ a:focus {
   outline: 2px solid rgba(var(--primary-blue-rgb), 0.5);
   outline-offset: 2px;
 }
+.app :focus-visible {
+  outline: 3px solid #a5d8ff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .app .hero *,
+  .app .navbar * {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+  }
+}

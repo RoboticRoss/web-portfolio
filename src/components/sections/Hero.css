@@ -238,7 +238,7 @@
 
 .btn-primary {
   background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-blue-light) 100%);
-  color: white;
+  color: #071321;
   box-shadow: 
     0 4px 15px rgba(var(--primary-blue-rgb), 0.4),
     0 0 20px rgba(var(--primary-blue-rgb), 0.2),
@@ -397,7 +397,7 @@
   }
 
   .hero-name {
-    font-size: clamp(2rem, 10vw, 4rem);
+    font-size: 5.9vw;
   }
 
   .hero-title {

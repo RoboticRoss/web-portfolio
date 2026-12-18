@@ -26,7 +26,7 @@ export function createAnimationLoop(params: AnimationLoopParams): () => void {
     
     // Update camera physics if enabled (applies physics after controls)
     if (cameraPhysics) {
-      updateCameraPhysics(cameraPhysics, camera, controls, deltaTime)
+      updateCameraPhysics(cameraPhysics, camera, deltaTime)
     }
     
     // Rotate objects slightly for visual interest

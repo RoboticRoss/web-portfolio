@@ -18,7 +18,8 @@ const OpenWorld = () => {
   }, [])
 
   useEffect(() => {
-    if (!containerRef.current) return
+    const container = containerRef.current
+    if (!container) return
 
     let sceneData: SceneRef | null = null
     let resizeHandler: (() => void) | null = null
@@ -29,7 +30,7 @@ const OpenWorld = () => {
 
       sceneData = setupScene(containerRef.current)
       setupLighting(sceneData.scene)
-      const terrain = createGround(sceneData.scene)
+      createGround(sceneData.scene)
       const objects = createObjects(sceneData.scene)
       
       // Adjust camera to look at terrain center
@@ -85,8 +86,8 @@ const OpenWorld = () => {
         }
         sceneRef.current.renderer.dispose()
         sceneRef.current.controls.dispose()
-        if (containerRef.current && sceneRef.current.renderer.domElement) {
-          containerRef.current.removeChild(sceneRef.current.renderer.domElement)
+        if (sceneRef.current.renderer.domElement.parentNode === container) {
+          container.removeChild(sceneRef.current.renderer.domElement)
         }
       }
     }

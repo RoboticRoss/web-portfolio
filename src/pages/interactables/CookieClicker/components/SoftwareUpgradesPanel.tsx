@@ -1,5 +1,13 @@
 import React from 'react'
-import { type SoftwareUpgrade } from '../types'
+interface SoftwareUpgrade {
+  name: string
+  description: string
+  cost: number
+  effect: {
+    type: 'hardware_multiplier' | 'bits_per_click' | 'coding_speed'
+    value: number
+  }
+}
 import { formatBits } from '../utils/formatters'
 
 interface SoftwareUpgradesPanelProps {

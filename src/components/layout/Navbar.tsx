@@ -93,7 +93,17 @@ const Navbar = () => {
           <span className="logo-text">Ross Goldbaum</span>
         </div>
         
-        <div className={`nav-links ${mobileMenuOpen ? 'mobile-open' : ''}`}>
+        <button
+          className="mobile-menu-btn"
+          aria-label="Navigation menu"
+          aria-expanded={mobileMenuOpen}
+          aria-controls="navigation-links"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+        >
+          <span className={`hamburger ${mobileMenuOpen ? 'active' : ''}`}></span>
+        </button>
+
+        <div id="navigation-links" className={`nav-links ${mobileMenuOpen ? 'mobile-open' : ''}`}>
           <button onClick={() => scrollToSection('home')}>Home</button>
           <button onClick={() => scrollToSection('about')}>About</button>
           <button onClick={() => scrollToSection('projects')}>Projects</button>
@@ -158,13 +168,6 @@ const Navbar = () => {
             )}
           </div> */}
         </div>
-
-        <button 
-          className="mobile-menu-btn"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-        >
-          <span className={`hamburger ${mobileMenuOpen ? 'active' : ''}`}></span>
-        </button>
       </div>
     </nav>
   )

@@ -17,9 +17,9 @@ const GameOfLife = () => {
 
   const [isPlaying, setIsPlaying] = useState(false)
   const [grid, setGrid] = useState<Cell[][]>([])
-  const [cellSize, setCellSize] = useState(10)
-  const [gridWidth, setGridWidth] = useState(100)
-  const [gridHeight, setGridHeight] = useState(100)
+  const cellSize = 10
+  const gridWidth = 100
+  const gridHeight = 100
   const [drawMode, setDrawMode] = useState<'alive' | 'dead'>('alive')
   
   // Rules
@@ -167,7 +167,6 @@ const GameOfLife = () => {
               deadColor={deadColor}
               gridColor={gridColor}
               showGrid={showGrid}
-              drawMode={drawMode}
               onCellClick={handleCellClick}
               onCellDrag={handleCellDrag}
             />
