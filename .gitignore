@@ -22,3 +22,10 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local verification reports
+/test-results/
+/playwright-report/
+/storybook-static/
+/coverage/
+/artifacts/

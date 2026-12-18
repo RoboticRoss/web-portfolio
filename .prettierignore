@@ -1,0 +1,7 @@
+dist
+coverage
+artifacts
+test-results
+playwright-report
+storybook-static
+package-lock.json

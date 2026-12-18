@@ -6,14 +6,38 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run test:e2e && npm run build",
+    "storybook": "storybook dev -p 6006 --no-open",
+    "build-storybook": "storybook build",
+    "audit:site": "mkdir -p artifacts && lighthouse http://127.0.0.1:4174 --chrome-flags=\"--headless\" --output=json --output-path=artifacts/lighthouse.json --quiet",
+    "format": "prettier --write"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.1",
+    "@storybook/react-vite": "^10.6.11",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
     "@types/react-router-dom": "^5.3.3",
+    "@types/three": "^0.182.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "jsdom": "^26.1.0",
+    "lighthouse": "^12.8.2",
+    "prettier": "^3.10.3",
+    "storybook": "^10.6.11",
     "typescript": "~5.9.3",
-    "vite": "^7.1.7"
+    "typescript-eslint": "^8.76.0",
+    "vite": "^7.1.7",
+    "vitest": "^3.2.7"
   },
   "dependencies": {
     "phaser": "^3.90.0",
