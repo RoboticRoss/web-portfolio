@@ -1,5 +1,6 @@
 import React from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import Secret from './pages/Secret/Secret'
 import Home from './pages/Home/Home'
 import ProjectDetail from './pages/ProjectDetail/ProjectDetail'
 import CourseworkPage from './pages/Coursework/Coursework'
@@ -13,6 +14,7 @@ function App() {
   return (
     <Router>
       <Routes>
+        <Route path="/secret" element={<Secret />} />
         <Route path="/" element={<Home />} />
         <Route path="/project/:id" element={<ProjectDetail />} />
         <Route path="/coursework" element={<CourseworkPage />} />
