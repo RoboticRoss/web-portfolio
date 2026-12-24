@@ -14,13 +14,12 @@ test('beans, keyboard, picture tests, saved progress and listening rounds and fi
     page.screenshot({ path: 'artifacts/secret-' + info.project.name + '-' + name + '.png' })
   const audit = async () =>
     expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([])
+  await expect(page).toHaveTitle('scavenger hunt')
+  await expect(page.locator('.hunt-label')).toHaveCount(0)
   await audit()
   for (let stage = 1; stage <= 3; stage++) {
-    for (
-      let i = 0;
-      i < 25 && (await page.locator('.hunt-label').innerText()) === 'very official business';
-      i++
-    ) {
+    for (let i = 0; i < 25 && !(await input.isVisible()); i++) {
+      await expect(page.locator('.hunt-label')).toHaveCount(0)
       await expect(button).toBeInViewport({ ratio: 1 })
       expect(await page.locator('main').evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
         true
@@ -38,6 +37,7 @@ test('beans, keyboard, picture tests, saved progress and listening rounds and fi
       }
       await page.keyboard.press('Enter')
     }
+    await expect(page.locator('.hunt-label')).toHaveText('test ' + stage)
     await expect(page.getByRole('img')).toHaveAttribute('src', new RegExp('p' + stage + '\\.png'))
     await page.getByRole('img').evaluate((img: HTMLImageElement) => img.decode())
     await shot('test' + stage)

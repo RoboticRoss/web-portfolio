@@ -276,7 +276,7 @@ export default function Secret({ stops = clues }: { stops?: Clue[] }) {
   const listening = clue?.round && !line
   useEffect(() => {
     const old = document.title
-    document.title = 'very official business'
+    document.title = 'scavenger hunt'
     return () => {
       document.title = old
     }
@@ -302,15 +302,15 @@ export default function Secret({ stops = clues }: { stops?: Clue[] }) {
       }
     >
       <div className={`hunt-panel ${clue && !line ? 'hunt-test' : ''}`}>
-        <div className="hunt-label">
-          {listening
-            ? 'special test · ' + clue.round + ' / 4'
-            : line
-              ? 'very official business'
+        {!line && (
+          <div className="hunt-label">
+            {listening
+              ? 'special test · ' + clue.round + ' / 4'
               : clue
                 ? 'test ' + (stage + 1)
                 : 'exam complete'}
-        </div>
+          </div>
+        )}
         {!clue && !line ? (
           <h1 className="hunt-riddle">
             <em>{riddle}</em>
