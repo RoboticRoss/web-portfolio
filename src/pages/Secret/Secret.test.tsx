@@ -1,22 +1,30 @@
 import React from 'react'
 import { render, screen, fireEvent } from '@testing-library/react'
-import { expect, it, vi } from 'vitest'
+import { expect, it, vi, afterEach } from 'vitest'
 import Secret from './Secret'
-import { introduction } from '../../data/secret'
-it('requires a matching answer and accepts trimmed aliases', () => {
+import { clues } from '../../data/secret'
+afterEach(() => {
+  vi.unstubAllGlobals()
+  localStorage.clear()
+})
+it('requires a match, accepts trimmed aliases and supports replay', () => {
+  render(<Secret stops={[{ ...clues[0], dialogue: [], answers: ['1', 'one'] }]} />)
+  const tap = () => fireEvent.click(screen.getByRole('button'))
+  tap()
+  expect(screen.getByRole('status')).toHaveTextContent('Not quite')
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: ' ONE ' } })
+  tap()
+  expect(screen.getByRole('heading')).toHaveTextContent('You found it!')
+  tap()
+  expect(screen.getByRole('textbox')).toBeVisible()
+})
+it('recovers from invalid saves and renders each line in order', () => {
   vi.stubGlobal('matchMedia', () => ({ matches: true }))
-  try {
-    render(
-      <Secret stops={[{ id: 'demo', prompt: 'Question', answers: ['one', '1'], hint: 'Hint' }]} />
-    )
-    const tap = () => fireEvent.click(screen.getByRole('button'))
-    introduction.forEach(tap)
-    tap()
-    expect(screen.getByRole('status')).toHaveTextContent('Not quite')
-    fireEvent.change(screen.getByRole('textbox'), { target: { value: ' ONE ' } })
-    tap()
-    expect(screen.getByRole('heading')).toHaveTextContent('You found it!')
-  } finally {
-    vi.unstubAllGlobals()
+  localStorage.setItem('secret:beans:v1', 'oops')
+  render(<Secret />)
+  for (const line of clues[0].dialogue) {
+    expect(screen.getByRole('heading').textContent).toBe(line)
+    fireEvent.click(screen.getByRole('button'))
   }
+  expect(screen.getByRole('heading')).toHaveTextContent(clues[0].prompt)
 })

@@ -1,35 +1,67 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-import { introduction } from '../src/data/secret'
-test('portrait intro, keyboard focus and replay', async ({ page }, info) => {
+test('beans, keyboard, picture tests, saved progress and pending finale', async ({
+  page,
+}, info) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/secret')
-  const button = page.getByRole('button')
   await page.keyboard.press('Tab')
+  const button = page.getByRole('button')
+  const input = page.getByRole('textbox')
   await expect(button).toBeFocused()
   await expect(button).toHaveCSS('outline-style', 'solid')
-  for (const [i, line] of introduction.entries()) {
-    await expect(page.locator('h1')).toHaveText(line)
-    await expect(button).toBeInViewport({ ratio: 1 })
-    expect(await page.locator('main').evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true)
-    if (i === introduction.length - 1) await expect(button).toHaveAccessibleName('alr lets go')
-    if (i === 0) {
-      await page.screenshot({ path: 'artifacts/secret-' + info.project.name + '.png' })
-      expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([])
+  const shot = async (name: string) =>
+    page.screenshot({ path: 'artifacts/secret-' + info.project.name + '-' + name + '.png' })
+  const audit = async () =>
+    expect((await new AxeBuilder({ page }).analyze()).violations.map((v) => v.id)).toEqual([])
+  await audit()
+  for (let stage = 1; stage <= 3; stage++) {
+    for (
+      let i = 0;
+      i < 25 && (await page.locator('.hunt-label').innerText()) === 'very official business';
+      i++
+    ) {
+      await expect(button).toBeInViewport({ ratio: 1 })
+      expect(await page.locator('main').evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+        true
+      )
+      if ((await page.locator('h1').textContent()) === 'you got beans?') await shot('beans')
+      await page.keyboard.press('Enter')
     }
-    await page.keyboard.press('Enter')
+    await expect(page.getByRole('img')).toHaveAttribute('src', new RegExp('p' + stage + '\\.png'))
+    await page.getByRole('img').evaluate((img: HTMLImageElement) => img.decode())
+    await shot('test' + stage)
+    await audit()
+    if (stage === 3) break
+    await expect(button).toBeInViewport({ ratio: 1 })
+    if (stage === 1) {
+      for (const [answer, reply] of [
+        [' JYW ', 'i said COUNTRY…'],
+        ['usa', 'not in biden’s'],
+      ]) {
+        await input.fill(answer)
+        await input.press('Enter')
+        await expect(page.getByRole('status')).toHaveText(reply)
+      }
+    }
+    await input.fill(stage === 1 ? ' China ' : 'IBUPROFEN')
+    await input.press('Enter')
+    const result = stage === 1 ? 'CHINA YESS' : 'mmm… maybe shes trusty after all'
+    await expect(page.locator('h1')).toHaveText(result)
   }
-  await expect(button).toHaveText(/Play again/)
-  await button.click()
-  await expect(page.locator('h1')).toHaveText(introduction[0])
+  await page.reload()
+  await expect(page.locator('h1')).toHaveText('what’s new in there?')
+  await expect(input).toHaveCount(0)
 })
-test('tap to reveal then advance on a small phone', async ({ page }) => {
+test('skip typing on a small phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
   await page.goto('/secret')
   const button = page.getByRole('button')
-  await expect(button).toHaveAccessibleName('next')
+  for (let i = 0; i < 4; i++) {
+    await expect(button).toHaveAccessibleName('next')
+    await button.click()
+  }
   await button.click()
-  await button.click()
-  await expect(page.locator('h1')).toHaveText(introduction[1])
+  await expect(page.locator('h1')).toHaveText('you got beans?')
   await expect(button).toBeInViewport({ ratio: 1 })
 })
