@@ -2,6 +2,12 @@ import React, { useEffect, useState } from 'react'
 import { clues, finale, riddle, type Clue } from '../../data/secret'
 import './Secret.css'
 
+import clip1 from './1.m4a?url'
+import clip2 from './2.m4a?url'
+import clip3 from './3.m4a?url'
+import clip4 from './4.m4a?url'
+
+const clips = [clip1, clip2, clip3, clip4]
 const storageKey = 'secret:beans:v1'
 const start = { id: clues[0].id, index: 0 }
 
@@ -68,7 +74,7 @@ function Recording({ round, prompt }: { round: number; prompt: string }) {
     <>
       <audio
         ref={audio}
-        src={`/secret/audio/${round}.m4a`}
+        src={clips[round - 1]}
         preload="metadata"
         onPlaying={() => setState('playing')}
         onEnded={() => setState('ended')}
@@ -183,12 +189,9 @@ export default function Secret({ stops = clues }: { stops?: Clue[] }) {
                 : 'exam complete'}
         </div>
         {!clue && !line ? (
-          <>
-            <h1>
-              <em>{riddle}</em>
-            </h1>
-            <button onClick={() => setPosition({ id: stops[0]?.id, index: 0 })}>play again</button>
-          </>
+          <h1 className="hunt-riddle">
+            <em>{riddle}</em>
+          </h1>
         ) : line ? (
           <Dialogue
             focus={moved.current}

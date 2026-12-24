@@ -51,21 +51,29 @@ test('beans, keyboard, picture tests, saved progress and listening rounds and fi
   }
   await page.reload()
   await expect(page.locator('h1')).toHaveText('what’s new in there?')
-  await page.route('**/secret/audio/*', (route) => route.fulfill({ status: 404, body: '' }))
+
   await input.fill(' NORMAL PILLS ')
   await input.press('Enter')
   await expect(page.locator('h1')).toHaveText('definitely dont pop one of those…')
   for (let i = 0; i < 5; i++) await page.keyboard.press('Enter')
   for (const [i, answer] of ['jeans', 'fur', 'club', 'HER'].entries()) {
     if (i === 1) await page.reload()
-    await expect(page.locator('audio')).toHaveAttribute('src', '/secret/audio/' + (i + 1) + '.m4a')
-    await expect(page.locator('h1')).toContainText('_____')
+    const player = page.locator('audio')
+    await expect(player).toHaveAttribute('src', new RegExp('/' + (i + 1) + '[.]m4a'))
+    await expect(page.getByRole('img')).toHaveAttribute('src', new RegExp('p' + (i + 4) + '[.]png'))
+    await page.getByRole('img').evaluate((img: HTMLImageElement) => img.decode())
+    await expect(page.locator('main')).toHaveCSS('background-image', /s1[.]png/)
+    await player.evaluate((audio: HTMLAudioElement) => {
+      audio.muted = true
+    })
+    await page.getByRole('button', { name: /play clip/ }).click()
+    await expect
+      .poll(() => player.evaluate((audio: HTMLAudioElement) => audio.currentTime))
+      .toBeGreaterThan(0)
+    await expect(page.getByRole('button', { name: /replay clip/ })).toBeVisible()
     await expect(page.getByRole('button', { name: 'submit' })).toBeInViewport({ ratio: 1 })
-    if (i === 0) await page.getByRole('img').evaluate((img: HTMLImageElement) => img.decode())
-    if (i === 0 || i === 1) {
-      await shot('lyrics' + i)
-      await audit()
-    }
+    await shot('lyrics' + i)
+    await audit()
     await input.fill(answer)
     await input.press('Enter')
   }
@@ -83,8 +91,7 @@ test('beans, keyboard, picture tests, saved progress and listening rounds and fi
   await expect(page.locator('h1 em')).toContainText('coldest of cushions')
   await shot('riddle')
   await expect(input).toHaveCount(0)
-  await page.getByRole('button', { name: 'play again' }).click()
-  await expect(page.locator('h1')).toHaveText('…')
+  await expect(page.getByRole('button')).toHaveCount(0)
 })
 test('one tap shows each full line on a small phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })

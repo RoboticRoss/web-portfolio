@@ -9,7 +9,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
   localStorage.clear()
 })
-it('requires a match, accepts trimmed aliases and supports replay', () => {
+it('requires a match, accepts trimmed aliases and ends on the riddle', () => {
   render(<Secret stops={[{ ...clues[0], dialogue: [], answers: ['1', 'one'] }]} />)
   const tap = () => fireEvent.click(screen.getByRole('button'))
   tap()
@@ -21,8 +21,8 @@ it('requires a match, accepts trimmed aliases and supports replay', () => {
     tap()
   }
   expect(screen.getByRole('heading')).toHaveTextContent(riddle)
-  tap()
-  expect(screen.getByRole('textbox')).toBeVisible()
+  expect(screen.queryByRole('button')).toBeNull()
+  expect(screen.queryByRole('textbox')).toBeNull()
 })
 it('recovers from invalid saves and renders each line in order', () => {
   localStorage.setItem('secret:beans:v1', 'oops')
@@ -69,5 +69,12 @@ it('restarts a clip and stops it on the next round', async () => {
   fireEvent.change(screen.getByRole('textbox'), { target: { value: 'jeans' } })
   fireEvent.click(screen.getByRole('button', { name: 'submit' }))
   expect(pause).toHaveBeenCalled()
-  expect(container.querySelector('audio')).toHaveAttribute('src', '/secret/audio/2.m4a')
+  expect(container.querySelector('audio')).toHaveAttribute('src', expect.stringContaining('2.m4a'))
+})
+
+it('offers the text clue if the recording fails', () => {
+  vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
+  const { container } = render(<Secret stops={[{ ...clues[3], dialogue: [] }]} />)
+  fireEvent.error(container.querySelector('audio')!)
+  expect(screen.getByRole('heading')).toHaveTextContent(clues[3].prompt)
 })

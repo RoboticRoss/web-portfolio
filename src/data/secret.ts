@@ -1,8 +1,10 @@
 import p1 from '../pages/Secret/testtimepics/p1.png'
 import p2 from '../pages/Secret/testtimepics/p2.png'
 import p3 from '../pages/Secret/testtimepics/p3.png'
-
 import p4 from '../pages/Secret/testtimepics/p4.png'
+import p5 from '../pages/Secret/testtimepics/p5.png'
+import p6 from '../pages/Secret/testtimepics/p6.png'
+import p7 from '../pages/Secret/testtimepics/p7.png'
 
 export const finale = [
   'damn',
@@ -123,7 +125,7 @@ export const clues: Clue[] = [
     id: 'lyrics-2',
     round: 2,
     dialogue: [],
-    image: '/secret/images/s2.png',
+    image: p5,
     alt: 'second listening round',
     prompt: 'boots with the _____',
     answers: ['fur'],
@@ -137,7 +139,7 @@ export const clues: Clue[] = [
     id: 'lyrics-3',
     round: 3,
     dialogue: [],
-    image: '/secret/images/s3.png',
+    image: p6,
     alt: 'third listening round',
     prompt: 'the whole _____',
     answers: ['club'],
@@ -151,7 +153,7 @@ export const clues: Clue[] = [
     id: 'lyrics-4',
     round: 4,
     dialogue: [],
-    image: '/secret/images/s4.png',
+    image: p7,
     alt: 'fourth listening round',
     prompt: 'was looking at _____',
     answers: ['her'],
