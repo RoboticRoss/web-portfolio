@@ -8,3 +8,6 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Intro: Story = { args: { stops: [...clues] } }
 export const SampleHunt: Story = { args: { stops: clues.map((c) => ({ ...c, dialogue: [] })) } }
+export const ListeningRound: Story = {
+  args: { stops: clues.filter((c) => c.round).map((c) => ({ ...c, dialogue: [] })) },
+}

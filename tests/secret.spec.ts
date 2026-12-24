@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
-test('beans, keyboard, picture tests, saved progress and pending finale', async ({
+test('beans, keyboard, picture tests, saved progress and listening rounds and finale', async ({
   page,
 }, info) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
@@ -51,7 +51,40 @@ test('beans, keyboard, picture tests, saved progress and pending finale', async 
   }
   await page.reload()
   await expect(page.locator('h1')).toHaveText('what’s new in there?')
+  await page.route('**/secret/audio/*', (route) => route.fulfill({ status: 404, body: '' }))
+  await input.fill(' NORMAL PILLS ')
+  await input.press('Enter')
+  await expect(page.locator('h1')).toHaveText('definitely dont pop one of those…')
+  for (let i = 0; i < 5; i++) await page.keyboard.press('Enter')
+  for (const [i, answer] of ['jeans', 'fur', 'club', 'HER'].entries()) {
+    if (i === 1) await page.reload()
+    await expect(page.locator('audio')).toHaveAttribute('src', '/secret/audio/' + (i + 1) + '.m4a')
+    await expect(page.locator('h1')).toContainText('_____')
+    await expect(page.getByRole('button', { name: 'submit' })).toBeInViewport({ ratio: 1 })
+    if (i === 0) await page.getByRole('img').evaluate((img: HTMLImageElement) => img.decode())
+    if (i === 0 || i === 1) {
+      await shot('lyrics' + i)
+      await audit()
+    }
+    await input.fill(answer)
+    await input.press('Enter')
+  }
+  for (const line of [
+    'damn',
+    'shawty got low',
+    'so low',
+    'its time to go',
+    'to go get your present',
+  ]) {
+    await expect(page.locator('h1')).toHaveText(line)
+    await page.keyboard.press('Enter')
+  }
+  await page.reload()
+  await expect(page.locator('h1 em')).toContainText('coldest of cushions')
+  await shot('riddle')
   await expect(input).toHaveCount(0)
+  await page.getByRole('button', { name: 'play again' }).click()
+  await expect(page.locator('h1')).toHaveText('…')
 })
 test('one tap shows each full line on a small phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })

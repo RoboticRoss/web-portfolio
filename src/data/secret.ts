@@ -2,6 +2,18 @@ import p1 from '../pages/Secret/testtimepics/p1.png'
 import p2 from '../pages/Secret/testtimepics/p2.png'
 import p3 from '../pages/Secret/testtimepics/p3.png'
 
+import p4 from '../pages/Secret/testtimepics/p4.png'
+
+export const finale = [
+  'damn',
+  'shawty got low',
+  'so low',
+  'its time to go',
+  'to go get your present',
+]
+export const riddle =
+  'thou must traverse deep in the depths of unfamiliar lands, where calico’s defecate, in between the coldest of cushions'
+
 export interface Clue {
   id: string
   dialogue: string[]
@@ -12,6 +24,7 @@ export interface Clue {
   misses: [string, string, ...string[]]
   replies?: Record<string, string>
   hint?: string
+  round?: number
 }
 
 export const clues: Clue[] = [
@@ -84,6 +97,64 @@ export const clues: Clue[] = [
       'the label is literally right there 😭',
       'pls consult the fine print',
     ],
-    answers: [], // Add the accepted answer here to unlock this test.
+    answers: ['normal pills'],
+  },
+  {
+    id: 'lyrics-1',
+    round: 1,
+    dialogue: [
+      'definitely dont pop one of those…',
+      'if you eat an apple every day, you wont need to even take anything',
+      'speaking about apples…',
+      'i need some help finishing this…',
+      'special test — listen and fill in the lyrics',
+    ],
+    image: p4,
+    alt: 'test time! smiling through the pain.',
+    prompt: 'apple bottom _____',
+    answers: ['jeans'],
+    misses: [
+      'the apple store cannot help u here',
+      'what are we wearing rn 😭',
+      'try the other half of the outfit',
+    ],
+  },
+  {
+    id: 'lyrics-2',
+    round: 2,
+    dialogue: [],
+    image: '/secret/images/s2.png',
+    alt: 'second listening round',
+    prompt: 'boots with the _____',
+    answers: ['fur'],
+    misses: [
+      'those boots are gonna be freezing',
+      'pls reconsider the footwear',
+      'the boots would like a word',
+    ],
+  },
+  {
+    id: 'lyrics-3',
+    round: 3,
+    dialogue: [],
+    image: '/secret/images/s3.png',
+    alt: 'third listening round',
+    prompt: 'the whole _____',
+    answers: ['club'],
+    misses: [
+      'the whole WHAT now',
+      'the dj just stopped the music',
+      'ur not on the guest list anymore',
+    ],
+  },
+  {
+    id: 'lyrics-4',
+    round: 4,
+    dialogue: [],
+    image: '/secret/images/s4.png',
+    alt: 'fourth listening round',
+    prompt: 'was looking at _____',
+    answers: ['her'],
+    misses: ['eyes on the prize pls', 'wrong main character', 'who are u looking at 😭'],
   },
 ]

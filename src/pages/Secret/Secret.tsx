@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { clues, type Clue } from '../../data/secret'
+import { clues, finale, riddle, type Clue } from '../../data/secret'
 import './Secret.css'
 
 const storageKey = 'secret:beans:v1'
@@ -8,7 +8,10 @@ const start = { id: clues[0].id, index: 0 }
 function resume() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null')
-    const clue = clues.find((c) => c.id === saved?.id)
+    const clue =
+      saved?.id === 'finale'
+        ? { id: 'finale', dialogue: finale }
+        : clues.find((c) => c.id === saved?.id)
     if (
       clue &&
       Number.isInteger(saved.index) &&
@@ -44,11 +47,50 @@ function Dialogue({ line, advance, focus }: { line: string; advance: () => void;
   )
 }
 
+function Recording({ round, prompt }: { round: number; prompt: string }) {
+  const audio = React.useRef<HTMLAudioElement>(null)
+  const [state, setState] = useState<'ready' | 'playing' | 'ended' | 'missing'>('ready')
+  useEffect(() => {
+    const player = audio.current
+    return () => player?.pause()
+  }, [])
+  async function play() {
+    const player = audio.current
+    if (!player) return
+    try {
+      player.currentTime = 0
+      await player.play()
+    } catch {
+      setState('missing')
+    }
+  }
+  return (
+    <>
+      <audio
+        ref={audio}
+        src={`/secret/audio/${round}.m4a`}
+        preload="metadata"
+        onPlaying={() => setState('playing')}
+        onEnded={() => setState('ended')}
+        onError={() => setState('missing')}
+      />
+      <h1>{state === 'missing' ? prompt : 'what’s the next word?'}</h1>
+      {state === 'missing' ? (
+        <p>recording missing · text mode</p>
+      ) : (
+        <button type="button" className="hunt-play" onClick={play}>
+          {state === 'ready' ? '▶ play clip' : '↻ replay clip'}
+        </button>
+      )}
+    </>
+  )
+}
+
 function Question({ clue, advance }: { clue: Clue; advance: () => void }) {
   const [answer, setAnswer] = useState('')
   const [feedback, setFeedback] = useState('')
   const lastMiss = React.useRef('')
-  const pending = clue.answers.length === 0
+  const [missingImage, setMissingImage] = useState(false)
   function submit(e: React.FormEvent) {
     e.preventDefault()
     const value = answer.trim().toLowerCase()
@@ -68,32 +110,34 @@ function Question({ clue, advance }: { clue: Clue; advance: () => void }) {
   }
   return (
     <>
-      <img src={clue.image} alt={clue.alt} />
-      <h1>{clue.prompt}</h1>
-      {clue.hint && <p>{clue.hint}</p>}
-      {pending ? (
-        <p role="status">brb, still writing this one…</p>
+      {missingImage ? (
+        <div className="hunt-placeholder" aria-hidden="true">
+          🎧
+        </div>
       ) : (
-        <form onSubmit={submit}>
-          <input
-            aria-label="your answer"
-            placeholder="type your answer…"
-            autoComplete="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            enterKeyHint="go"
-            value={answer}
-            onChange={(e) => {
-              setAnswer(e.target.value)
-              setFeedback('')
-            }}
-          />
-          <div role="status">{feedback}</div>
-          <button type="submit">
-            submit<span aria-hidden="true">→</span>
-          </button>
-        </form>
+        <img src={clue.image} alt={clue.alt} onError={() => setMissingImage(true)} />
       )}
+      {clue.round ? <Recording round={clue.round} prompt={clue.prompt} /> : <h1>{clue.prompt}</h1>}
+      {clue.hint && <p>{clue.hint}</p>}
+      <form onSubmit={submit}>
+        <input
+          aria-label="your answer"
+          placeholder="type your answer…"
+          autoComplete="off"
+          autoCapitalize="none"
+          spellCheck={false}
+          enterKeyHint="go"
+          value={answer}
+          onChange={(e) => {
+            setAnswer(e.target.value)
+            setFeedback('')
+          }}
+        />
+        <div role="status">{feedback}</div>
+        <button type="submit">
+          submit<span aria-hidden="true">→</span>
+        </button>
+      </form>
     </>
   )
 }
@@ -108,7 +152,9 @@ export default function Secret({ stops = clues }: { stops?: Clue[] }) {
   }
   const stage = stops.findIndex((c) => c.id === position.id)
   const clue = stops[stage]
-  const line = clue?.dialogue[position.index]
+  const finishing = position.id === 'finale'
+  const line = (finishing ? finale : clue?.dialogue)?.[position.index]
+  const listening = clue?.round && !line
   useEffect(() => {
     const old = document.title
     document.title = 'very official business'
@@ -125,20 +171,28 @@ export default function Secret({ stops = clues }: { stops?: Clue[] }) {
     }
   }, [position, persist])
   return (
-    <main className="hunt">
+    <main className={listening ? 'hunt listening' : 'hunt'}>
       <div className={`hunt-panel ${clue && !line ? 'hunt-test' : ''}`}>
         <div className="hunt-label">
-          {line ? 'very official business' : clue ? 'test ' + (stage + 1) : 'exam complete'}
+          {listening
+            ? 'special test · ' + clue.round + ' / 4'
+            : line
+              ? 'very official business'
+              : clue
+                ? 'test ' + (stage + 1)
+                : 'exam complete'}
         </div>
-        {!clue ? (
+        {!clue && !line ? (
           <>
-            <h1>you found it!</h1>
+            <h1>
+              <em>{riddle}</em>
+            </h1>
             <button onClick={() => setPosition({ id: stops[0]?.id, index: 0 })}>play again</button>
           </>
         ) : line ? (
           <Dialogue
             focus={moved.current}
-            key={clue.id + position.index}
+            key={position.id + position.index}
             line={line}
             advance={() => setPosition({ ...position, index: position.index + 1 })}
           />
@@ -146,7 +200,7 @@ export default function Secret({ stops = clues }: { stops?: Clue[] }) {
           <Question
             key={clue.id}
             clue={clue}
-            advance={() => setPosition({ id: stops[stage + 1]?.id, index: 0 })}
+            advance={() => setPosition({ id: stops[stage + 1]?.id ?? 'finale', index: 0 })}
           />
         )}
       </div>

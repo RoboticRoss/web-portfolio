@@ -1,9 +1,11 @@
 import React from 'react'
-import { render, screen, fireEvent } from '@testing-library/react'
+import { render, screen, fireEvent, cleanup } from '@testing-library/react'
 import { expect, it, vi, afterEach } from 'vitest'
 import Secret from './Secret'
-import { clues } from '../../data/secret'
+import { clues, finale, riddle } from '../../data/secret'
 afterEach(() => {
+  cleanup()
+  vi.restoreAllMocks()
   vi.unstubAllGlobals()
   localStorage.clear()
 })
@@ -14,7 +16,11 @@ it('requires a match, accepts trimmed aliases and supports replay', () => {
   expect(clues[0].misses).toContain(screen.getByRole('status').textContent)
   fireEvent.change(screen.getByRole('textbox'), { target: { value: ' ONE ' } })
   tap()
-  expect(screen.getByRole('heading')).toHaveTextContent('you found it!')
+  for (const line of finale) {
+    expect(screen.getByRole('heading')).toHaveTextContent(line)
+    tap()
+  }
+  expect(screen.getByRole('heading')).toHaveTextContent(riddle)
   tap()
   expect(screen.getByRole('textbox')).toBeVisible()
 })
@@ -29,13 +35,14 @@ it('recovers from invalid saves and renders each line in order', () => {
 })
 
 it.each(clues)('rotates $id replies even after editing the answer', (clue) => {
+  vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
   const random = vi.spyOn(Math, 'random').mockReturnValue(0)
   try {
     render(<Secret stops={[{ ...clue, dialogue: [], answers: ['ok'] }]} />)
     let previous = ''
     for (const value of ['wrong', 'still wrong', 'nope']) {
       fireEvent.change(screen.getByRole('textbox'), { target: { value } })
-      fireEvent.click(screen.getByRole('button'))
+      fireEvent.click(screen.getByRole('button', { name: 'submit' }))
       const reply = screen.getByRole('status').textContent ?? ''
       expect(clue.misses).toContain(reply)
       expect(reply).not.toBe(previous)
@@ -44,4 +51,23 @@ it.each(clues)('rotates $id replies even after editing the answer', (clue) => {
   } finally {
     random.mockRestore()
   }
+})
+
+it('restarts a clip and stops it on the next round', async () => {
+  const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
+  const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
+  const { container } = render(
+    <Secret stops={clues.filter((c) => c.round).map((c) => ({ ...c, dialogue: [] }))} />
+  )
+  const player = container.querySelector('audio')!
+  fireEvent.click(screen.getByRole('button', { name: /play clip/ }))
+  fireEvent.playing(player)
+  player.currentTime = 2
+  fireEvent.click(screen.getByRole('button', { name: /replay clip/ }))
+  expect(player.currentTime).toBe(0)
+  expect(play).toHaveBeenCalledTimes(2)
+  fireEvent.change(screen.getByRole('textbox'), { target: { value: 'jeans' } })
+  fireEvent.click(screen.getByRole('button', { name: 'submit' }))
+  expect(pause).toHaveBeenCalled()
+  expect(container.querySelector('audio')).toHaveAttribute('src', '/secret/audio/2.m4a')
 })
