@@ -1,21 +1,26 @@
 import React from 'react'
-import { render, screen, fireEvent, cleanup } from '@testing-library/react'
+import { render, screen, fireEvent, cleanup, act } from '@testing-library/react'
 import { expect, it, vi, afterEach } from 'vitest'
 import Secret from './Secret'
 import { clues, finale, riddle } from '../../data/secret'
 afterEach(() => {
   cleanup()
+  vi.useRealTimers()
   vi.restoreAllMocks()
   vi.unstubAllGlobals()
   localStorage.clear()
 })
 it('requires a match, accepts trimmed aliases and ends on the riddle', () => {
   render(<Secret stops={[{ ...clues[0], dialogue: [], answers: ['1', 'one'] }]} />)
+  vi.useFakeTimers()
   const tap = () => fireEvent.click(screen.getByRole('button'))
   tap()
   expect(clues[0].misses).toContain(screen.getByRole('status').textContent)
   fireEvent.change(screen.getByRole('textbox'), { target: { value: ' ONE ' } })
   tap()
+  expect(screen.getByRole('status')).toHaveTextContent('correct!')
+  expect(screen.queryByRole('button')).toBeNull()
+  act(() => vi.advanceTimersByTime(1150))
   for (const line of finale) {
     expect(screen.getByRole('heading')).toHaveTextContent(line)
     tap()
@@ -54,6 +59,7 @@ it.each(clues)('rotates $id replies even after editing the answer', (clue) => {
 })
 
 it('restarts a clip and stops it on the next round', async () => {
+  vi.useFakeTimers()
   const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue()
   const pause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => {})
   const { container } = render(
@@ -63,12 +69,20 @@ it('restarts a clip and stops it on the next round', async () => {
   fireEvent.click(screen.getByRole('button', { name: /play clip/ }))
   fireEvent.playing(player)
   player.currentTime = 2
+  fireEvent.click(screen.getByRole('button', { name: /pause clip/ }))
+  expect(pause).toHaveBeenCalled()
+  fireEvent.pause(player)
+  fireEvent.click(screen.getByRole('button', { name: /play clip/ }))
+  expect(player.currentTime).toBe(2)
+  fireEvent.ended(player)
   fireEvent.click(screen.getByRole('button', { name: /replay clip/ }))
   expect(player.currentTime).toBe(0)
-  expect(play).toHaveBeenCalledTimes(2)
+  expect(play).toHaveBeenCalledTimes(3)
+  pause.mockClear()
   fireEvent.change(screen.getByRole('textbox'), { target: { value: 'jeans' } })
   fireEvent.click(screen.getByRole('button', { name: 'submit' }))
   expect(pause).toHaveBeenCalled()
+  act(() => vi.advanceTimersByTime(1150))
   expect(container.querySelector('audio')).toHaveAttribute('src', expect.stringContaining('2.m4a'))
 })
 

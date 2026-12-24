@@ -1,3 +1,4 @@
+import { createPortal } from 'react-dom'
 import React, { useEffect, useState } from 'react'
 import { clues, finale, riddle, type Clue } from '../../data/secret'
 import './Secret.css'
@@ -53,7 +54,13 @@ function Dialogue({ line, advance, focus }: { line: string; advance: () => void;
   )
 }
 
+function clock(seconds: number) {
+  return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0')
+}
+
 function Recording({ round, prompt }: { round: number; prompt: string }) {
+  const [time, setTime] = useState(0)
+  const [duration, setDuration] = useState(0)
   const audio = React.useRef<HTMLAudioElement>(null)
   const [state, setState] = useState<'ready' | 'playing' | 'ended' | 'missing'>('ready')
   useEffect(() => {
@@ -64,7 +71,11 @@ function Recording({ round, prompt }: { round: number; prompt: string }) {
     const player = audio.current
     if (!player) return
     try {
-      player.currentTime = 0
+      if (state === 'playing') {
+        player.pause()
+        return
+      }
+      if (state === 'ended') player.currentTime = 0
       await player.play()
     } catch {
       setState('missing')
@@ -76,6 +87,11 @@ function Recording({ round, prompt }: { round: number; prompt: string }) {
         ref={audio}
         src={clips[round - 1]}
         preload="metadata"
+        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+        onPause={(e) => {
+          if (!e.currentTarget.ended) setState('ready')
+        }}
         onPlaying={() => setState('playing')}
         onEnded={() => setState('ended')}
         onError={() => setState('missing')}
@@ -84,26 +100,100 @@ function Recording({ round, prompt }: { round: number; prompt: string }) {
       {state === 'missing' ? (
         <p>recording missing · text mode</p>
       ) : (
-        <button type="button" className="hunt-play" onClick={play}>
-          {state === 'ready' ? '▶ play clip' : '↻ replay clip'}
-        </button>
+        <div className="hunt-player">
+          <button type="button" className="hunt-play" onClick={play}>
+            {state === 'playing'
+              ? 'Ⅱ pause clip'
+              : state === 'ended'
+                ? '↻ replay clip'
+                : '▶ play clip'}
+          </button>
+          <div className="hunt-timeline">
+            <span>{clock(time)}</span>
+            <input
+              type="range"
+              aria-label="clip position"
+              aria-valuetext={clock(time) + ' of ' + clock(duration)}
+              min="0"
+              max={duration}
+              step="0.05"
+              disabled={!duration}
+              value={time}
+              onChange={(e) => {
+                const value = e.currentTarget.valueAsNumber
+                if (!audio.current) return
+                audio.current.currentTime = value
+                setTime(value)
+                if (state === 'ended') setState('ready')
+              }}
+            />
+            <span>{clock(duration)}</span>
+          </div>
+        </div>
       )}
     </>
+  )
+}
+
+function Celebration({ advance }: { advance: () => void }) {
+  const [pieces] = useState(() =>
+    Array.from({ length: 56 }, (_, i) => {
+      const side = i % 2 === 0 ? 1 : -1
+      return {
+        '--travel': side * (7 + Math.random() * 96) + 'vw',
+        '--height': -(33 + Math.random() * 64) + 'dvh',
+        '--flight': 760 + Math.random() * 240 + 'ms',
+        '--size': 6 + Math.random() * 7 + 'px',
+        '--shape': Math.random() < 0.35 ? '50%' : '2px',
+        '--delay': Math.random() * 145 + 'ms',
+        '--turn': side * (360 + Math.random() * 650) + 'deg',
+        '--color': ['#ff518d', '#ffe64d', '#50caff', '#bfff70', '#ad70ff', '#ff963d'][i % 6],
+      } as React.CSSProperties
+    })
+  )
+  useEffect(() => {
+    const timer = window.setTimeout(advance, 1150)
+    return () => window.clearTimeout(timer)
+  }, [advance])
+  return (
+    <div className="hunt-win" role="status">
+      <strong>correct!</strong>
+      <div aria-hidden="true" className="hunt-confetti">
+        {pieces.map((style, i) => (
+          <i key={i} style={style} />
+        ))}
+      </div>
+    </div>
   )
 }
 
 function Question({ clue, advance }: { clue: Clue; advance: () => void }) {
   const [answer, setAnswer] = useState('')
   const [feedback, setFeedback] = useState('')
+  const [correct, setCorrect] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   const lastMiss = React.useRef('')
   const [missingImage, setMissingImage] = useState(false)
   function submit(e: React.FormEvent) {
     e.preventDefault()
+    if (correct) return
     const value = answer.trim().toLowerCase()
     if (value && clue.answers.some((a) => a.trim().toLowerCase() === value)) {
-      advance()
+      setCorrect(true)
       return
     }
+    if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      const form = e.currentTarget
+      form.closest('.hunt-panel')?.animate?.(
+        [0, -5, 5, -3, 3, 0].map((x) => ({ transform: `translateX(${x}px)` })),
+        280
+      )
+      form.querySelector('input')?.animate?.(
+        [0, -3, 3, -2, 2, 0].map((angle) => ({ transform: `rotate(${angle}deg)` })),
+        330
+      )
+    }
+    setAttempt((n) => n + 1)
     const reply =
       clue.replies && Object.hasOwn(clue.replies, value) ? clue.replies[value] : undefined
     if (reply) {
@@ -114,6 +204,7 @@ function Question({ clue, advance }: { clue: Clue; advance: () => void }) {
     lastMiss.current = choices[Math.floor(Math.random() * choices.length)]
     setFeedback(lastMiss.current)
   }
+  if (correct) return <Celebration advance={advance} />
   return (
     <>
       {missingImage ? (
@@ -125,8 +216,14 @@ function Question({ clue, advance }: { clue: Clue; advance: () => void }) {
       )}
       {clue.round ? <Recording round={clue.round} prompt={clue.prompt} /> : <h1>{clue.prompt}</h1>}
       {clue.hint && <p>{clue.hint}</p>}
+      {feedback &&
+        createPortal(
+          <div key={attempt} className="hunt-flash" aria-hidden="true" />,
+          document.body
+        )}
       <form onSubmit={submit}>
         <input
+          aria-invalid={!!feedback}
           aria-label="your answer"
           placeholder="type your answer…"
           autoComplete="off"
@@ -139,7 +236,13 @@ function Question({ clue, advance }: { clue: Clue; advance: () => void }) {
             setFeedback('')
           }}
         />
-        <div role="status">{feedback}</div>
+        <div role="status">
+          {feedback && (
+            <span className="hunt-miss" key={attempt}>
+              {feedback}
+            </span>
+          )}
+        </div>
         <button type="submit">
           submit<span aria-hidden="true">→</span>
         </button>
