@@ -25,7 +25,17 @@ test('beans, keyboard, picture tests, saved progress and listening rounds and fi
       expect(await page.locator('main').evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
         true
       )
-      if ((await page.locator('h1').textContent()) === 'you got beans?') await shot('beans')
+      const line = await page.locator('h1').textContent()
+      if (line === 'you got beans?') await shot('beans')
+      if (line === 'impossible') {
+        await expect(page.getByRole('main')).toHaveClass(/hunt-dark/)
+        await page.keyboard.press('Enter')
+        await expect(page.locator('h1')).toHaveText('EXAM!!')
+        await expect(page.getByRole('main')).toHaveCSS('background-color', 'rgb(221, 208, 255)')
+        await expect(page.locator('h1')).toHaveCSS('animation-name', 'none')
+        await shot('reveal')
+        await audit()
+      }
       await page.keyboard.press('Enter')
     }
     await expect(page.getByRole('img')).toHaveAttribute('src', new RegExp('p' + stage + '\\.png'))
@@ -52,6 +62,7 @@ test('beans, keyboard, picture tests, saved progress and listening rounds and fi
   await page.reload()
   await expect(page.locator('h1')).toHaveText('what’s new in there?')
 
+  await expect(page.getByText(/just read the label/i)).toHaveCount(0)
   await input.fill(' NORMAL PILLS ')
   await input.press('Enter')
   await expect(page.locator('h1')).toHaveText('definitely dont pop one of those…')
@@ -69,10 +80,14 @@ test('beans, keyboard, picture tests, saved progress and listening rounds and fi
     await page.getByRole('button', { name: /play clip/ }).click()
     await expect
       .poll(() => player.evaluate((audio: HTMLAudioElement) => audio.currentTime))
-      .toBeGreaterThan(0)
+      .toBeGreaterThan(0.3)
     await page.getByRole('button', { name: /pause clip/ }).click()
     const slider = page.getByRole('slider')
+    await expect(player).toHaveJSProperty('paused', true)
+    await expect(page.getByRole('button', { name: /play clip/ })).toBeVisible()
     await slider.press('Home')
+    await expect(slider).toHaveValue('0')
+    await expect(player).toHaveJSProperty('seeking', false)
     await slider.press('ArrowRight')
     await expect(slider).toHaveValue('0.05')
     await slider.click()
@@ -105,6 +120,7 @@ test('beans, keyboard, picture tests, saved progress and listening rounds and fi
   }
   await page.reload()
   await expect(page.locator('h1 em')).toContainText('coldest of cushions')
+  await expect(page.locator('h1 em')).toContainText('where calicos defecate')
   await shot('riddle')
   await expect(input).toHaveCount(0)
   await expect(page.getByRole('button')).toHaveCount(0)

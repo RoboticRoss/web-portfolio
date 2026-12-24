@@ -1,6 +1,6 @@
 import { createPortal } from 'react-dom'
 import React, { useEffect, useState } from 'react'
-import { clues, finale, riddle, type Clue } from '../../data/secret'
+import { clues, examReveal, finale, riddle, type Clue } from '../../data/secret'
 import './Secret.css'
 
 import clip1 from './1.m4a?url'
@@ -38,7 +38,7 @@ function Dialogue({ line, advance, focus }: { line: string; advance: () => void;
   useEffect(() => {
     if (focus) next.current?.focus({ preventScroll: true })
   }, [focus])
-  const loud = ['painful', 'high stakes', 'impossible', 'exam…', 'china yess'].includes(line)
+  const loud = ['painful', 'high stakes', 'impossible', examReveal, 'china yess'].includes(line)
   return (
     <>
       <h1 className={loud ? 'loud' : line.length < 20 ? 'short' : ''} aria-live="polite">
@@ -73,6 +73,7 @@ function Recording({ round, prompt }: { round: number; prompt: string }) {
     try {
       if (state === 'playing') {
         player.pause()
+        setTime(player.currentTime)
         return
       }
       if (state === 'ended') player.currentTime = 0
@@ -88,12 +89,20 @@ function Recording({ round, prompt }: { round: number; prompt: string }) {
         src={clips[round - 1]}
         preload="metadata"
         onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
-        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+        onTimeUpdate={(e) => {
+          // A late timeupdate after seeking must not overwrite the paused slider.
+          if (!e.currentTarget.paused) setTime(e.currentTarget.currentTime)
+        }}
         onPause={(e) => {
-          if (!e.currentTarget.ended) setState('ready')
+          if (!e.currentTarget.ended) {
+            setState('ready')
+          }
         }}
         onPlaying={() => setState('playing')}
-        onEnded={() => setState('ended')}
+        onEnded={() => {
+          setTime(duration)
+          setState('ended')
+        }}
         onError={() => setState('missing')}
       />
       <h1>{state === 'missing' ? prompt : 'what’s the next word?'}</h1>
@@ -263,6 +272,7 @@ export default function Secret({ stops = clues }: { stops?: Clue[] }) {
   const clue = stops[stage]
   const finishing = position.id === 'finale'
   const line = (finishing ? finale : clue?.dialogue)?.[position.index]
+  const darkIntro = clue?.id === 'license' && position.index < clue.dialogue.indexOf(examReveal)
   const listening = clue?.round && !line
   useEffect(() => {
     const old = document.title
@@ -280,7 +290,17 @@ export default function Secret({ stops = clues }: { stops?: Clue[] }) {
     }
   }, [position, persist])
   return (
-    <main className={listening ? 'hunt listening' : 'hunt'}>
+    <main
+      className={
+        listening
+          ? 'hunt listening'
+          : darkIntro
+            ? 'hunt hunt-dark'
+            : line === examReveal
+              ? 'hunt hunt-reveal'
+              : 'hunt'
+      }
+    >
       <div className={`hunt-panel ${clue && !line ? 'hunt-test' : ''}`}>
         <div className="hunt-label">
           {listening

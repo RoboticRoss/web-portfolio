@@ -6,6 +6,8 @@ import p5 from '../pages/Secret/testtimepics/p5.png'
 import p6 from '../pages/Secret/testtimepics/p6.png'
 import p7 from '../pages/Secret/testtimepics/p7.png'
 
+export const examReveal = 'EXAM!!'
+
 export const finale = [
   'damn',
   'shawty got low',
@@ -14,7 +16,7 @@ export const finale = [
   'to go get your present',
 ]
 export const riddle =
-  'thou must traverse deep in the depths of unfamiliar lands, where calico’s defecate, in between the coldest of cushions'
+  'thou must traverse deep in the depths of unfamiliar lands, where calicos defecate, in between the coldest of cushions'
 
 export interface Clue {
   id: string
@@ -44,7 +46,7 @@ export const clues: Clue[] = [
       'painful',
       'high stakes',
       'impossible',
-      'exam…',
+      examReveal,
       'only then will you be rewarded with the gift of a lifetime…',
       "since you're already by the tree….",
       'i saw something different about kaia’s drivers license…',
@@ -93,7 +95,6 @@ export const clues: Clue[] = [
     image: p3,
     alt: 'test time! a very confused golden face.',
     prompt: 'what’s new in there?',
-    hint: 'just read the label. leave everything sealed.',
     misses: [
       'the cabinet has requested a recount',
       'the label is literally right there 😭',
