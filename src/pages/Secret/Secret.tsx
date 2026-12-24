@@ -2,51 +2,45 @@ import React, { useEffect, useState } from 'react'
 import { introduction, clues, type Clue } from '../../data/secret'
 import './Secret.css'
 
-function Emblem() {
+function Duck({ step }: { step: number }) {
   return (
-    <svg className="hunt-art" viewBox="0 0 320 300" aria-hidden="true">
-      <defs>
-        <linearGradient id="key-metal" x2="1" y2="1">
-          {['#a56628', '#ffda87', '#fff6cb', '#c18239', '#ffdc88'].map((color, i) => (
-            <stop key={color} offset={i / 4} stopColor={color} />
-          ))}
-        </linearGradient>
-        <path id="glint" d="M0 -13 Q1 -1 9 0 Q1 1 0 13 Q-1 1 -9 0 Q-1 -1 0 -13" />
-      </defs>
-      <g fill="none" stroke="#e9bc73">
-        <circle cx="160" cy="150" r="112" opacity=".28" />
-        <circle cx="160" cy="150" r="105" strokeDasharray="1 7" opacity=".6" />
-        <ellipse cx="160" cy="150" rx="144" ry="53" transform="rotate(30 160 150)" opacity=".35" />
+    <svg
+      key={step}
+      className="hunt-duck"
+      aria-hidden="true"
+      viewBox="0 0 300 240"
+      stroke="#241834"
+      strokeWidth="4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      fill="none"
+    >
+      <ellipse cx="151" cy="218" rx="81" ry="9" fill="#b9a1ee" stroke="none" />
+      <path
+        d="M41 98l5 14 14 4-14 5-5 15-5-15-14-5 14-5zM254 139l4 10 11 4-11 4-4 12-4-12-10-4 10-4z"
+        fill="#ffec62"
+        strokeWidth="3"
+      />
+      <path d="M228 76l16-17m-7 30 25-4M58 163l-19 8" />
+      <path fill="#ffac3d" d="M120 185l-1 23q-37 11 9 10l6-32M166 184l4 33q51 2 11-11l-2-22" />
+      <path
+        fill="#fffdf4"
+        d="M100 125C54 64 184 28 201 98Q206 117 191 137Q206 149 222 141C237 214 86 214 86 168Q85 146 100 125Z"
+      />
+      <path d="M150 157q16 18 40 1" />
+      <path fill="#ff9ebe" d="M98 77l10-61 44 45Q131 79 98 77Z" />
+      <path d="M104 42l18-5m-21 23 34-9" stroke="#fff5cd" strokeWidth="7" />
+      <circle cx="107" cy="17" r="10" fill="#ffe957" />
+      <g fill="#fff">
+        <circle cx="114" cy="99" r="18" />
+        <circle cx="154" cy="93" r="21" />
       </g>
-      <g fill="#ffdf9d">
-        {[
-          [160, 38, 1],
-          [160, 262, 0.6],
-          [55, 107, 0.65],
-          [262, 197, 1],
-          [84, 151, 0.48],
-          [229, 151, 0.55],
-          [268, 79, 0.4],
-          [89, 61, 0.35],
-          [202, 228, 0.35],
-        ].map(([x, y, s]) => (
-          <use key={x + '-' + y} href="#glint" transform={`translate(${x} ${y}) scale(${s})`} />
-        ))}
+      <g fill="#241834" stroke="none" transform={step % 2 ? 'translate(5 -3)' : undefined}>
+        <circle cx="110" cy="101" r="5" />
+        <circle cx="146" cy="96" r="5" />
       </g>
-      <g className="hunt-key">
-        <g transform="rotate(37 160 150)" fill="url(#key-metal)" stroke="#f9d995" strokeWidth=".8">
-          <path d="M155 122H165V191H184V201H178V209H185V219H165V230Q160 238 155 230Z" />
-          <path d="M159 131V228" stroke="#805225" strokeWidth="2" />
-          <path
-            fillRule="evenodd"
-            d="M160 53C176 53 181 66 181 72C210 77 205 113 178 113Q176 128 160 128Q144 128 142 113C115 113 110 77 139 72Q141 53 160 53Z M160 61Q146 61 146 80C120 78 122 111 149 105Q149 120 160 120Q171 120 171 105C198 111 200 78 174 80Q174 61 160 61Z"
-          />
-          <use href="#glint" transform="translate(160 91) scale(1.25)" />
-          {[124, 133, 221].map((y) => (
-            <rect key={y} x="150" y={y} width="20" height="6" rx="3" />
-          ))}
-        </g>
-      </g>
+      <path fill="#ffae36" d="M112 117q19-13 37 4-4 17-40 10-24-6 3-14Z" />
+      <ellipse cx="172" cy="122" rx="10" ry="5" fill="#ffafbb" stroke="none" />
     </svg>
   )
 }
@@ -62,8 +56,9 @@ export default function Secret({ stops = clues }: Props) {
   const line =
     introduction[step] ??
     stop?.prompt ??
-    (stops.length ? 'You found it!' : 'The first clue is still under wraps.')
-  const done = typed >= line.length
+    (stops.length ? 'You found it!' : 'brb, still writing the clues 🦆')
+  const length = Array.from(line).length
+  const done = typed >= length
   const last = step === introduction.length - 1
   useEffect(() => {
     const old = document.title
@@ -75,15 +70,15 @@ export default function Secret({ stops = clues }: Props) {
   useEffect(() => {
     if (done) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setTyped(line.length)
+      setTyped(length)
       return
     }
     const timer = setInterval(() => setTyped((n) => n + 1), 45)
     return () => clearInterval(timer)
-  }, [line, done])
+  }, [length, done])
   function advance() {
     if (!done) {
-      setTyped(line.length)
+      setTyped(length)
       return
     }
     if (
@@ -101,41 +96,27 @@ export default function Secret({ stops = clues }: Props) {
     setStep(intro || stop ? step + 1 : 0)
   }
   const action = !done
-    ? 'Show text'
+    ? 'skip typing'
     : stop
       ? 'Check answer'
       : !intro
         ? 'Play again'
         : last
-          ? 'Begin the hunt'
-          : 'Continue'
+          ? 'alr lets go'
+          : 'next'
   return (
     <main className="hunt">
-      <div className="hunt-stars" aria-hidden="true">
-        {Array.from({ length: 96 }, (_, i) => (
-          <i
-            key={i}
-            style={{
-              left: ((i * 61.73) % 100) + '%',
-              top: ((i * i * 3.87) % 100) + '%',
-              animationDelay: -i * 0.37 + 's',
-            }}
-          />
-        ))}
-      </div>
       <div className="hunt-panel">
         <div className="hunt-label">
           {intro
-            ? 'Prologue'
+            ? 'very official business'
             : stop
-              ? 'Clue ' + (step - introduction.length + 1)
-              : stops.length
-                ? 'The end'
-                : 'Interlude'}
+              ? 'clue ' + (step - introduction.length + 1)
+              : 'that’s all folks'}
         </div>
-        <Emblem />
+        <Duck step={step} />
         <h1 aria-label={line} aria-live="polite">
-          <span aria-hidden="true">{line.slice(0, typed)}</span>
+          <span aria-hidden="true">{Array.from(line).slice(0, typed).join('')}</span>
         </h1>
         <form
           onSubmit={(e) => {

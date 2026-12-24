@@ -5,13 +5,13 @@ export interface Clue {
   hint?: string
 }
 
-// Each entry is one screen. Keep lines short for portrait phones.
+// Placeholder intro. Each entry is one dialogue screen.
 export const introduction = [
-  'Hey, you.',
-  'I’ve been waiting for you.',
-  'Something is hidden out there.',
-  'Look around you. The answers are in the real world.',
-  'Ready to follow the clues?',
+  'yo',
+  'yeah you 🫵',
+  'unfortunately you have been selected',
+  'for a series of mildly inconvenient tasks',
+  'good luck lil bro 💀',
 ]
 
 // Add one object per stop. Anything stored here is visible in the browser.
