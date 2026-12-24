@@ -46,14 +46,14 @@ test('beans, keyboard, picture tests, saved progress and pending finale', async 
     }
     await input.fill(stage === 1 ? ' China ' : 'IBUPROFEN')
     await input.press('Enter')
-    const result = stage === 1 ? 'CHINA YESS' : 'mmm… maybe shes trusty after all'
+    const result = stage === 1 ? 'china yess' : 'mmm… maybe shes trusty after all'
     await expect(page.locator('h1')).toHaveText(result)
   }
   await page.reload()
   await expect(page.locator('h1')).toHaveText('what’s new in there?')
   await expect(input).toHaveCount(0)
 })
-test('skip typing on a small phone', async ({ page }) => {
+test('one tap shows each full line on a small phone', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 568 })
   await page.goto('/secret')
   const button = page.getByRole('button')
@@ -61,7 +61,8 @@ test('skip typing on a small phone', async ({ page }) => {
     await expect(button).toHaveAccessibleName('next')
     await button.click()
   }
+  expect(await page.locator('h1').textContent()).toBe('you got beans?')
   await button.click()
-  await expect(page.locator('h1')).toHaveText('you got beans?')
+  expect(await page.locator('h1').textContent()).toBe('that cant be right…')
   await expect(button).toBeInViewport({ ratio: 1 })
 })

@@ -24,38 +24,20 @@ function resume() {
 }
 
 function Dialogue({ line, advance, focus }: { line: string; advance: () => void; focus: boolean }) {
-  const chars = Array.from(line)
-  const [count, setCount] = useState(() =>
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches ? chars.length : 0
-  )
   const next = React.useRef<HTMLButtonElement>(null)
   useEffect(() => {
     if (focus) next.current?.focus({ preventScroll: true })
   }, [focus])
-  const done = count >= chars.length
-  useEffect(() => {
-    if (done) return
-    const timer = setInterval(() => setCount((n) => n + 1), 45)
-    return () => clearInterval(timer)
-  }, [done])
-  const loud = ['painful', 'high stakes', 'impossible', 'exam…', 'CHINA YESS'].includes(line)
+  const loud = ['painful', 'high stakes', 'impossible', 'exam…', 'china yess'].includes(line)
   return (
     <>
-      <h1
-        className={loud ? 'loud' : line.length < 20 ? 'short' : ''}
-        aria-live="polite"
-        aria-label={line}
-      >
-        <span aria-hidden="true">
-          {chars
-            .slice(0, count)
-            .join('')
-            .split(/(medicine|MEGA)/)
-            .map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part))}
-        </span>
+      <h1 className={loud ? 'loud' : line.length < 20 ? 'short' : ''} aria-live="polite">
+        {line
+          .split(/(medicine|MEGA)/)
+          .map((part, i) => (i % 2 ? <mark key={i}>{part}</mark> : part))}
       </h1>
-      <button ref={next} onClick={() => (done ? advance() : setCount(chars.length))}>
-        {done ? 'next' : 'skip typing'}
+      <button ref={next} onClick={advance}>
+        next
         <span aria-hidden="true">→</span>
       </button>
     </>
@@ -65,6 +47,7 @@ function Dialogue({ line, advance, focus }: { line: string; advance: () => void;
 function Question({ clue, advance }: { clue: Clue; advance: () => void }) {
   const [answer, setAnswer] = useState('')
   const [feedback, setFeedback] = useState('')
+  const lastMiss = React.useRef('')
   const pending = clue.answers.length === 0
   function submit(e: React.FormEvent) {
     e.preventDefault()
@@ -75,7 +58,13 @@ function Question({ clue, advance }: { clue: Clue; advance: () => void }) {
     }
     const reply =
       clue.replies && Object.hasOwn(clue.replies, value) ? clue.replies[value] : undefined
-    setFeedback(reply ?? 'Not quite. Take another look.')
+    if (reply) {
+      setFeedback(reply)
+      return
+    }
+    const choices = clue.misses.filter((text) => text !== lastMiss.current)
+    lastMiss.current = choices[Math.floor(Math.random() * choices.length)]
+    setFeedback(lastMiss.current)
   }
   return (
     <>
@@ -87,7 +76,7 @@ function Question({ clue, advance }: { clue: Clue; advance: () => void }) {
       ) : (
         <form onSubmit={submit}>
           <input
-            aria-label="Your answer"
+            aria-label="your answer"
             placeholder="type your answer…"
             autoComplete="off"
             autoCapitalize="none"
@@ -143,8 +132,8 @@ export default function Secret({ stops = clues }: { stops?: Clue[] }) {
         </div>
         {!clue ? (
           <>
-            <h1>You found it!</h1>
-            <button onClick={() => setPosition({ id: stops[0]?.id, index: 0 })}>Play again</button>
+            <h1>you found it!</h1>
+            <button onClick={() => setPosition({ id: stops[0]?.id, index: 0 })}>play again</button>
           </>
         ) : line ? (
           <Dialogue

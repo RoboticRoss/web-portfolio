@@ -11,15 +11,14 @@ it('requires a match, accepts trimmed aliases and supports replay', () => {
   render(<Secret stops={[{ ...clues[0], dialogue: [], answers: ['1', 'one'] }]} />)
   const tap = () => fireEvent.click(screen.getByRole('button'))
   tap()
-  expect(screen.getByRole('status')).toHaveTextContent('Not quite')
+  expect(clues[0].misses).toContain(screen.getByRole('status').textContent)
   fireEvent.change(screen.getByRole('textbox'), { target: { value: ' ONE ' } })
   tap()
-  expect(screen.getByRole('heading')).toHaveTextContent('You found it!')
+  expect(screen.getByRole('heading')).toHaveTextContent('you found it!')
   tap()
   expect(screen.getByRole('textbox')).toBeVisible()
 })
 it('recovers from invalid saves and renders each line in order', () => {
-  vi.stubGlobal('matchMedia', () => ({ matches: true }))
   localStorage.setItem('secret:beans:v1', 'oops')
   render(<Secret />)
   for (const line of clues[0].dialogue) {
@@ -27,4 +26,22 @@ it('recovers from invalid saves and renders each line in order', () => {
     fireEvent.click(screen.getByRole('button'))
   }
   expect(screen.getByRole('heading')).toHaveTextContent(clues[0].prompt)
+})
+
+it.each(clues)('rotates $id replies even after editing the answer', (clue) => {
+  const random = vi.spyOn(Math, 'random').mockReturnValue(0)
+  try {
+    render(<Secret stops={[{ ...clue, dialogue: [], answers: ['ok'] }]} />)
+    let previous = ''
+    for (const value of ['wrong', 'still wrong', 'nope']) {
+      fireEvent.change(screen.getByRole('textbox'), { target: { value } })
+      fireEvent.click(screen.getByRole('button'))
+      const reply = screen.getByRole('status').textContent ?? ''
+      expect(clue.misses).toContain(reply)
+      expect(reply).not.toBe(previous)
+      previous = reply
+    }
+  } finally {
+    random.mockRestore()
+  }
 })
